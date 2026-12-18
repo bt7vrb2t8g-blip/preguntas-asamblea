@@ -185,6 +185,12 @@ mark { background: #ffe58a; padding: 0 1px; border-radius: 2px; }
 .rel .fuentes-rel { display: flex; flex-wrap: wrap; gap: 6px; }
 .rel .fuentes-rel span { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: .85rem; }
 
+/* Panel de filtros */
+.panel-filtros { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 10px; margin: 20px 0 6px; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+.panel-filtros .toolbar { margin: 0 0 12px; }
+.panel-filtros .chips { margin: 0; }
+.count { margin: 12px 2px 4px; }
+
 /* Ensayo */
 .flash { min-height: 220px; }
 .flash .q { font-size: 1.25rem; font-weight: 650; margin: 4px 0 16px; }
@@ -200,6 +206,15 @@ mark { background: #ffe58a; padding: 0 1px; border-radius: 2px; }
 .foot { color: var(--muted); font-size: .82rem; padding: 18px; border-top: 1px solid var(--line); }
 
 @media (max-width: 600px) {
+  .top { padding-top: 20px; }
+  .top .lead { font-size: .92rem; margin-bottom: 14px; }
+  .sugerencias, .chips, .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+  .sugerencias::-webkit-scrollbar, .chips::-webkit-scrollbar, .tabs::-webkit-scrollbar { display: none; }
+  .sugerencias button, .chip, .tab { flex: none; white-space: nowrap; }
+  .sugerencias .lbl { display: none; }
+  .panel-filtros .toolbar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .panel-filtros .toolbar select, .panel-filtros .toolbar .check { grid-column: 1 / -1; }
+  .buscador input { font-size: 1rem; padding: 13px 14px 13px 44px; }
   .top h1 { font-size: 1.35rem; }
   .qa .body { padding: 0 16px 18px 20px; }
   .qa summary { padding: 16px 14px 16px 18px; gap: 10px; }
