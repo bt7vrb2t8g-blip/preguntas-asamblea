@@ -89,7 +89,7 @@ window.PREGUNTAS = (window.PREGUNTAS || []).concat([
     tema: "Valuación IVM 2024",
     estudios: ["IVM"],
     pregunta: "¿Cuáles son las causas históricas del deterioro del IVM según el estudio?",
-    corta: "El estudio señala cuatro causas: el Estado no pagó su 40 % de las pensiones entre 2015 y 2018 (ni siquiera se registró como deuda); las tasas de las resoluciones C.D. 501 y 515 quedaron por debajo del 9,74 % de la C.D. 081; la Corte declaró inconstitucional el aporte de jubilados para las décimas pensiones; y nunca se aplicó el alza de prima recomendada.",
+    corta: "El estudio señala cuatro causas: el Estado no pagó su 40 % de las pensiones entre 2015 y 2018 (ni siquiera se registró como deuda); las tasas de las resoluciones C.D. 501 y 515 quedaron por debajo del 9,74 % fijado por la C.D. 081 de 2005 y ratificado por la C.D. 261 de 2009; la Corte declaró inconstitucional el aporte de jubilados para las décimas pensiones; y nunca se aplicó el alza de prima recomendada.",
     detalle: "<p>El 0,5 % fijado por la C.D. 609 cubre solo el 6,87 % del gasto en décimas pensiones y funerales; antes los jubilados cubrían el 18,82 %.</p><p>Desde que rige la jubilación especial de vejez por discapacidad (2015), los jubilados pasaron de 186 en 2014 a 14.076 en 2024 (+7.467,74 %). La tasa de reemplazo promedio es de 86,60 %, con casos sobre el 100 %, porque la pensión se calcula con los 5 mejores años.</p>",
     cifras: ["Jubilados especiales por discapacidad 2014: 186", "Jubilados especiales por discapacidad 2024: 14.076", "Tasa de reemplazo promedio: 86,60 %"],
     fuente: "Valuación actuarial IVM, corte 31-12-2024, diagnóstico histórico",

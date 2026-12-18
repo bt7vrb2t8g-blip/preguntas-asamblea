@@ -88,7 +88,7 @@ window.PREGUNTAS = [
     estudios: ["RESP-AN"],
     pregunta: "¿Cómo afectó la reducción de la prima de aporte al IVM?",
     corta: "La Resolución C.D. 501 bajó la prima del IVM del 9,74 % al 5,96 % en 2015 y 2016, y la subió de forma gradual hasta 2019. En esos años el fondo dejó de recibir aportes que, con sus rendimientos, suman USD 2.671,89 millones a 2025.",
-    detalle: "<p>Prima IVM por año según C.D. 501 (frente al 9,74 % de la C.D. 261): 2015–2016: 5,96 %; 2017: 6,90 %; 2018: 7,76 %; 2019: 8,96 %; 2020: 9,96 %; desde 2021: 10,56 % (11,06 % con el 0,5 % de la C.D. 609).</p><p>A partir de 2020 la prima superó a la de la C.D. 261, lo que compensa parcialmente la pérdida: el capital neto no percibido es USD 691,01 M, pero los rendimientos no percibidos suman USD 1.980,88 M.</p>",
+    detalle: "<p>Prima IVM por año según C.D. 501 (frente al 9,74 % de la C.D. 261 de 2009, que ratificó la tasa fijada en 2005 por la C.D. 081; ese 9,74 % cubre las 12 pensiones, la decimotercera, la decimocuarta y el auxilio de funerales): 2015–2016: 5,96 %; 2017: 6,90 %; 2018: 7,76 %; 2019: 8,96 %; 2020: 9,96 %; desde 2021: 10,56 % (11,06 % con el 0,5 % de la C.D. 609).</p><p>A partir de 2020 la prima superó a la de la C.D. 261, lo que compensa parcialmente la pérdida: el capital neto no percibido es USD 691,01 M, pero los rendimientos no percibidos suman USD 1.980,88 M.</p>",
     cifras: ["Prima 2015: 5,96 % frente a 9,74 %", "Pérdida total: USD 2.671,89 M"],
     fuente: "Hoja de cálculo «Causas del desfinanciamiento», hoja PRIMA"
   },
