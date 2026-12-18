@@ -13,6 +13,10 @@
       <p class="eyebrow">Defensa ante la Asamblea Nacional</p>
       <h1>Preguntas y respuestas sobre la reforma del IVM</h1>
       <p class="lead">Respuestas sustentadas en los estudios actuariales del IESS y en las respuestas oficiales a la Asamblea. Cada respuesta indica su fuente.</p>
+      <div class="buscador">
+        <input id="q" type="search" placeholder="Escriba un tema o una pregunta: décimos, pensiones, deuda del Estado, reservas…" autocomplete="off" aria-label="Buscar un tema">
+        <div id="sugerencias" class="sugerencias"></div>
+      </div>
       <nav class="tabs" role="tablist">
         <button class="tab active" data-view="preguntas" role="tab">Preguntas</button>
         <button class="tab" data-view="cifras" role="tab">Cifras clave</button>
@@ -26,12 +30,12 @@
     <!-- PREGUNTAS -->
     <section id="view-preguntas" class="view active">
       <div class="toolbar">
-        <input id="q" type="search" placeholder="Buscar: décimos, pensión, PGE, deuda del Estado, 2030…" autocomplete="off" aria-label="Buscar preguntas">
         <select id="f-estudio" aria-label="Filtrar por fuente"><option value="">Todas las fuentes</option></select>
         <label class="check"><input type="checkbox" id="f-criticas"> Solo preguntas difíciles</label>
         <button id="btn-expand" class="ghost" type="button">Expandir todo</button>
         <button id="btn-print" class="ghost" type="button">Imprimir</button>
       </div>
+      <div id="relacionado"></div>
       <div id="chips" class="chips" aria-label="Temas"></div>
       <p id="count" class="count"></p>
       <div id="list"></div>

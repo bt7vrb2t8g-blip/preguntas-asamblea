@@ -73,14 +73,104 @@
     selEstudio.appendChild(el("option", { value: e.id }, esc(e.sigla)));
   });
 
+  // ───────── búsqueda por tema ─────────
+  var VACIAS = ("a al ante como con cual cuales cuando cuanto cuantos de del el en es esta este esto la las lo los mas me mi no o para pero por porque que se si sin sobre su sus un una uno y ya hay ser fue son van va hace hacer puede tiene tienen dice decir sobre entre desde hasta cual quien quienes donde").split(" ");
+  var SINONIMOS = {
+    jubilado: ["pension", "jubila"], jubilados: ["pension", "jubila"], jubilacion: ["pension", "jubila"], pensionistas: ["pension"],
+    gobierno: ["estado", "pge"], fiscal: ["pge", "estado"], presupuesto: ["pge"], estado: ["estado", "pge"],
+    sueldo: ["sueldo", "remuneracion", "salario"], salario: ["salario", "sueldo", "sbu"], decimos: ["decimo"], decimo: ["decimo"],
+    plata: ["usd", "ingreso"], dinero: ["usd", "ingreso", "recursos"], recaudacion: ["recaud", "ingreso"],
+    reservas: ["reserva", "capitalizado"], quiebra: ["agota", "reserva", "deficit"], agotamiento: ["agota"], acaba: ["agota"], acaban: ["agota"],
+    deuda: ["deuda", "40 %", "no pag"], mora: ["mora"], empleadores: ["patronal", "empleador"], empresas: ["patronal", "empleador", "privado"],
+    trabajadores: ["trabajador", "afiliado", "personal"], afiliados: ["afiliado"], campesino: ["campesino", "ssc"],
+    actuario: ["actuari"], ley: ["ley", "legal", "codigo"], constitucion: ["constitu"], alternativas: ["alternativ", "opcion", "medida"]
+  };
+  function terminosDe(texto) {
+    return norm(texto).replace(/[¿?¡!.,;:()«»"]/g, " ").split(/\s+/).filter(function (t) {
+      return t && (t.length > 2 || /\d/.test(t)) && VACIAS.indexOf(t) === -1;
+    });
+  }
+  function variantes(t) {
+    var v = [t];
+    if (t.length > 4 && /es$/.test(t)) v.push(t.slice(0, -2));
+    if (t.length > 3 && /s$/.test(t)) v.push(t.slice(0, -1));
+    if (SINONIMOS[t]) v = v.concat(SINONIMOS[t]);
+    return v;
+  }
+  function coincide(texto, t) { return variantes(t).some(function (v) { return texto.indexOf(v) !== -1; }); }
+  // Puntaje de relevancia: más peso si el término está en la pregunta.
+  function puntaje(p, terminos) {
+    var pts = 0, hits = 0, q = norm(p.pregunta), c = norm(p.corta);
+    terminos.forEach(function (t) {
+      if (!coincide(p._texto, t)) return;
+      hits++;
+      pts += coincide(q, t) ? 4 : coincide(c, t) ? 2 : 1;
+    });
+    return hits >= Math.ceil(terminos.length / 2) ? pts + hits * 3 : 0;
+  }
+
   function filtrar(ignorarTema) {
-    var terminos = norm(estado.texto).split(/\s+/).filter(Boolean);
-    return PREGUNTAS.filter(function (p) {
+    var terminos = terminosDe(estado.texto);
+    var lista = PREGUNTAS.filter(function (p) {
       if (!ignorarTema && estado.tema && p.tema !== estado.tema) return false;
       if (estado.estudio && p.estudios.indexOf(estado.estudio) === -1) return false;
       if (estado.criticas && !p.critica) return false;
-      return terminos.every(function (t) { return p._texto.indexOf(t) !== -1; });
+      p._pts = terminos.length ? puntaje(p, terminos) : 1;
+      return p._pts > 0;
     });
+    if (terminos.length) lista.sort(function (a, b) { return b._pts - a._pts; });
+    return lista;
+  }
+
+  // Panel con cifras, gráficos y fuentes relacionadas con la búsqueda.
+  function pintarRelacionado(lista) {
+    var cont = $("#relacionado");
+    cont.innerHTML = "";
+    var terminos = terminosDe(estado.texto);
+    if (!terminos.length) return;
+    var caja = el("div", { class: "rel" });
+    caja.appendChild(el("div", { class: "rel-head" }, "<h2>Todo sobre «" + esc(estado.texto.trim()) + "»</h2><span class='muted small'>" + lista.length + (lista.length === 1 ? " pregunta relacionada" : " preguntas relacionadas") + "</span>"));
+
+    var kpis = CIFRAS.filter(function (c) {
+      var t = norm([c.etiqueta, c.nota, c.base, c.reforma].join(" "));
+      return terminos.some(function (x) { return coincide(t, x); });
+    });
+    if (kpis.length) {
+      caja.appendChild(el("h3", { class: "sec" }, "Cifras clave"));
+      var k = el("div", { class: "kpis" });
+      kpis.forEach(function (c) { k.appendChild(kpiCard(c)); });
+      caja.appendChild(k);
+    }
+
+    var todo = norm(estado.texto);
+    var verCap = /reserv|agot|capitaliz|liquidez|quiebra|acaba|2029|2030|2031|2032|anos de vida|años/.test(todo);
+    var verCor = /corriente|deficit|faltante|anual|ingreso|gasto|aporte|recaud|decimo/.test(todo);
+    if (verCap || verCor) caja.appendChild(el("h3", { class: "sec" }, "Gráficos"));
+    if (verCap) {
+      var g1 = el("div", { class: "card chart-card" }, "<h3>Reservas del fondo IVM (balance capitalizado)</h3><p class='muted small'>Millones de USD al 31 de diciembre de cada año.</p>");
+      var c1 = el("div", { class: "chart" }); g1.appendChild(c1); caja.appendChild(g1);
+      grafico(c1, "capitalizado", 2025, 2034);
+    }
+    if (verCor) {
+      var g2 = el("div", { class: "card chart-card" }, "<h3>Déficit anual (balance corriente)</h3><p class='muted small'>Millones de USD.</p>");
+      var c2 = el("div", { class: "chart" }); g2.appendChild(c2); caja.appendChild(g2);
+      grafico(c2, "corriente", 2026, 2040);
+    }
+
+    var cuenta = {};
+    lista.forEach(function (p) { p.estudios.forEach(function (id) { cuenta[id] = (cuenta[id] || 0) + 1; }); });
+    var ids = Object.keys(cuenta);
+    if (ids.length) {
+      caja.appendChild(el("h3", { class: "sec" }, "Fuentes que lo respaldan"));
+      var f = el("div", { class: "fuentes-rel" });
+      ids.sort(function (a, b) { return cuenta[b] - cuenta[a]; }).forEach(function (id) {
+        var e = estudioPorId[id];
+        if (e) f.appendChild(el("span", null, "<b>" + esc(e.sigla) + "</b> · " + esc(e.documento) + " (" + cuenta[id] + ")"));
+      });
+      caja.appendChild(f);
+    }
+    if (lista.length) caja.appendChild(el("h3", { class: "sec" }, "Preguntas y respuestas"));
+    cont.appendChild(caja);
   }
 
   function pintarChips() {
@@ -151,15 +241,21 @@
   function render() {
     pintarChips();
     var lista = filtrar(false);
-    var terminos = norm(estado.texto).split(/\s+/).filter(Boolean);
+    var terminos = terminosDe(estado.texto);
+    pintarRelacionado(lista);
     var cont = $("#list");
     cont.innerHTML = "";
     $("#count").textContent = lista.length === 1 ? "1 pregunta" : lista.length + " preguntas";
     if (!lista.length) {
-      cont.appendChild(el("p", { class: "empty" }, "No hay preguntas que coincidan. Pruebe con otras palabras o quite los filtros."));
+      cont.appendChild(el("p", { class: "empty" }, "No hay preguntas sobre ese tema. Pruebe con otras palabras o con uno de los temas sugeridos."));
       return;
     }
-    var abrir = terminos.length > 0 || lista.length <= 3;
+    if (terminos.length) {
+      // Al buscar: lista ordenada por relevancia; las 3 primeras abiertas.
+      lista.forEach(function (p, i) { cont.appendChild(tarjeta(p, terminos, i < 3)); });
+      return;
+    }
+    var abrir = lista.length <= 3;
     TEMAS.forEach(function (t) {
       var grupo = lista.filter(function (p) { return p.tema === t; });
       if (!grupo.length) return;
@@ -171,10 +267,25 @@
   var timer;
   $("#q").addEventListener("input", function (e) {
     clearTimeout(timer);
-    timer = setTimeout(function () { estado.texto = e.target.value; render(); }, 120);
+    timer = setTimeout(function () {
+      estado.texto = e.target.value;
+      if (estado.texto.trim()) { estado.tema = ""; mostrarVista("preguntas"); }
+      render();
+    }, 150);
   });
   selEstudio.addEventListener("change", function (e) { estado.estudio = e.target.value; render(); });
   $("#f-criticas").addEventListener("change", function (e) { estado.criticas = e.target.checked; render(); });
+
+  var SUGERIDOS = ["Décimos", "Pensiones", "Deuda del Estado", "Reservas", "PGE", "Trabajadores", "Mora patronal", "Alternativas", "Causas del déficit", "Seguro Campesino"];
+  (function () {
+    var cont = $("#sugerencias");
+    cont.appendChild(el("span", { class: "lbl" }, "Temas frecuentes:"));
+    SUGERIDOS.forEach(function (t) {
+      var b = el("button", { type: "button" }, esc(t));
+      b.onclick = function () { $("#q").value = t; estado.texto = t; estado.tema = ""; mostrarVista("preguntas"); render(); $("#relacionado").scrollIntoView({ block: "start" }); };
+      cont.appendChild(b);
+    });
+  })();
 
   var expandido = false;
   $("#btn-expand").addEventListener("click", function () {
@@ -195,15 +306,16 @@
   $("#btn-print").addEventListener("click", function () { window.print(); });
 
   // ───────── cifras clave ─────────
+  function kpiCard(c) {
+    return el("div", { class: "kpi" },
+      "<div class='lbl'>" + esc(c.etiqueta) + "</div>" +
+      "<div class='row'><span class='k'>Sin reforma</span><span>" + esc(c.base) + "</span></div>" +
+      "<div class='row ref'><span class='k'>Con reforma</span><span>" + esc(c.reforma) + "</span></div>" +
+      "<div class='nota'>" + esc(c.nota) + "</div>");
+  }
   function pintarKpis() {
     var cont = $("#kpis");
-    CIFRAS.forEach(function (c) {
-      cont.appendChild(el("div", { class: "kpi" },
-        "<div class='lbl'>" + esc(c.etiqueta) + "</div>" +
-        "<div class='row'><span class='k'>Sin reforma</span><span>" + esc(c.base) + "</span></div>" +
-        "<div class='row ref'><span class='k'>Con reforma</span><span>" + esc(c.reforma) + "</span></div>" +
-        "<div class='nota'>" + esc(c.nota) + "</div>"));
-    });
+    CIFRAS.forEach(function (c) { cont.appendChild(kpiCard(c)); });
   }
 
   function fmt(n) {

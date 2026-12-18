@@ -4,6 +4,7 @@ Aplicación web estática (sin servidor ni compilación) con las posibles pregun
 
 ## Funciones
 
+- **Buscador por tema** (arriba, visible en todas las pestañas): muestra las preguntas ordenadas por relevancia junto con las cifras, los gráficos y las fuentes relacionadas. Incluye temas frecuentes de un clic.
 - **Preguntas**: búsqueda sin tildes, filtros por tema y fuente, marca de preguntas difíciles, respuesta corta de 30 segundos, detalle con tablas, cifras clave y fuente exacta. Botones para copiar la respuesta o el enlace directo (`#id`).
 - **Cifras clave**: comparación de escenario base y reforma, con gráficos de reservas y déficit anual.
 - **Modo ensayo**: preguntas al azar para practicar en voz alta antes de ver la respuesta.
