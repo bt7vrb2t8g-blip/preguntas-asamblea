@@ -218,6 +218,15 @@
     });
   })();
 
+  // Gráficos que acompañan a cada pregunta (se dibujan en js/graficos.js al abrir la tarjeta).
+  var GRAF_AUTO = {
+    "diag-01": ["ivm-brecha"], "diag-02": ["cap"], "ref-03": ["cap"], "crit-02": ["cap"], "of-04": ["cap"],
+    "of-01": ["ivm-brecha"], "of-02": ["ivm-brecha"], "ref-02": ["cor"], "ref-04": ["cor"], "crit-07": ["cap"],
+    "ref-05": ["decimas-cob"], "ref-06": ["decimas-brecha", "decimas-crec"], "of-10": ["decimas-brecha", "decimas-insuf"],
+    "crit-08": ["decimas-cob"], "alt-02": ["ivm24-esc"], "ivm24-01": ["ivm24-esc"], "ivm24-02": ["ivm24-esc"], "ivm24-04": ["ivm24-esc"],
+    "ivm24-06": ["ivm24-soporte"], "sal24-01": ["sal24-esc"], "sal24-03": ["sal24-esc"], "sal24-06": ["sal24-esc"], "ssc24-01": ["ssc24-esc"],
+    "rtr24-01": ["rtr24-esc"], "des24-01": ["des24-esc"], "ces24-01": ["ces24-esc"], "ces24-02": ["ces24-esc"], "des24-02": ["des24-esc"]
+  };
   function tarjeta(p, terminos, abierta) {
     var st = estiloTema(p.tema);
     var d = el("details", { class: "qa" + (p.critica ? " es-critica" : ""), id: p.id, style: "--tc:" + st.c });
@@ -247,6 +256,16 @@
       });
       body.appendChild(el("div", { class: "sec-lbl" }, "Datos clave"));
       body.appendChild(c);
+    }
+    var GRAF = window.GRAF_PREG || {};
+    var claves = (p.graficos || []).concat(GRAF_AUTO[p.id] || []).filter(function (k, i, a) { return a.indexOf(k) === i; });
+    if (claves.length) {
+      body.appendChild(el("div", { class: "sec-lbl" }, claves.length > 1 ? "Gráficos" : "Gráfico"));
+      claves.forEach(function (k) {
+        var g = el("div", { class: "graf-preg" });
+        g.dataset.g = k;
+        body.appendChild(g);
+      });
     }
     if (p.detalle) {
       body.appendChild(el("div", { class: "sec-lbl" }, "Respuesta ampliada"));
@@ -370,6 +389,7 @@
     return n.toLocaleString("es-EC", { maximumFractionDigits: 0 });
   }
 
+  window.graficoSeries = function (c, k, d, h) { grafico(c, k, d, h); };
   function grafico(contenedor, clave, desde, hasta) {
     if (!SERIES) return;
     var anios = SERIES.anios, idx = [];

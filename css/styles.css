@@ -271,6 +271,7 @@ mark { background: #ffe58a; padding: 0 1px; border-radius: 2px; }
   .grid-2 { grid-template-columns: 1fr; }
   .chart { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .chart svg { min-width: 640px; }
+  .graf-preg h5::after, .chart-card h4::after { content: "  · deslice →"; font-weight: 400; color: var(--muted); font-size: .8rem; }
   .chart .leyenda, .chart .nota-graf, .chart .tabla-datos { position: sticky; left: 0; max-width: calc(100vw - 80px); }
   .indice { flex-wrap: nowrap; overflow-x: auto; }
   .indice a { white-space: nowrap; }
@@ -280,3 +281,5 @@ mark { background: #ffe58a; padding: 0 1px; border-radius: 2px; }
 .btn-dl:hover { border-color: var(--brand); background: var(--brand-soft); }
 @media print { .btn-dl { display: none; } }
 .chart .btn-dl svg, .btn-dl svg { width: 15px !important; height: 15px !important; min-width: 0 !important; display: inline-block; flex: none; }
+.graf-preg { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 6px 0 14px; background: #fff; }
+.graf-preg h5 { margin: 0 0 6px; font-size: .9rem; color: #3b4656; }

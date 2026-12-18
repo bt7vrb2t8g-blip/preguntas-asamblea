@@ -156,30 +156,31 @@
     var f = marco({ xs: xs, min: min, max: max || Math.abs(min) * 0.05, inicioProy: o.inicioProy, titulo: o.titulo });
     var s = f.s, bw = f.bw * 0.64, kp = xs.indexOf(o.inicioProy);
     vals.forEach(function (v, k) {
-      var col = kp >= 0 && k >= kp ? CELESTE : AZUL, y0 = f.Y(0), y1 = f.Y(v);
+      var col = o.color ? o.color(v, k) : kp >= 0 && k >= kp ? CELESTE : AZUL, y0 = f.Y(0), y1 = f.Y(v);
       s += "<rect x='" + (f.X(k) - bw / 2).toFixed(1) + "' y='" + Math.min(y0, y1).toFixed(1) + "' width='" + bw.toFixed(1) + "' height='" + Math.abs(y1 - y0).toFixed(1) + "' fill='" + col + "'><title>" + xs[k] + ": " + num(v, 1) + " M USD</title></rect>";
-      if (!((f.n - 1 - k) % f.cada)) s += txt(f.X(k), y1 + (v < 0 ? 18 : -8), num(v, 1), { fw: 700, c: "#1b2430", fs: f.n > 12 ? 11 : 12, halo: true });
+      if (!((f.n - 1 - k) % f.cada)) s += txt(f.X(k), y1 + (v < 0 ? 18 : -8), o.fmt ? o.fmt(v) : num(v, 1), { fw: 700, c: "#1b2430", fs: f.n > 12 ? 11 : 12, halo: true });
     });
     s += "</svg>";
-    cont.innerHTML = s + leyenda([["Histórico", AZUL], ["Proyectado", CELESTE]]) + (o.nota || "");
+    cont.innerHTML = s + (o.leyenda || leyenda([["Histórico", AZUL], ["Proyectado", CELESTE]])) + (o.nota || "") + (o.tabla || "");
   }
 
-  function pintarDecimas(desde, hasta) {
+  function pintarDecimas(desde, hasta, cs) {
     if (!D) return;
+    cs = cs || { cob: document.getElementById("g-cobertura"), brecha: document.getElementById("g-ingreso-gasto"), insuf: document.getElementById("g-insuficiencia"), crec: document.getElementById("g-crecimiento") };
     var d = datosDecimas(desde, hasta);
-    graficoCobertura(document.getElementById("g-cobertura"), d);
+    if (cs.cob) graficoCobertura(cs.cob, d);
     var kp = d.xs.indexOf(D.inicioProyeccion);
-    graficoBrecha(document.getElementById("g-ingreso-gasto"), d.xs, d.ing, d.gasto, {
+    if (cs.brecha) graficoBrecha(cs.brecha, d.xs, d.ing, d.gasto, {
       inicioProy: D.inicioProyeccion, titulo: "Ingreso y gasto", nIng: "Ingreso", nGasto: "Gasto",
       fmt: function (v) { return num(v); }, fmtBrecha: function (v) { return num(v); },
       nota: kp >= 0 ? "<p class='nota-graf'>Con el aporte de 20,60 % la brecha baja en 2027 a USD " + num(-d.brecha[kp], 1) + " millones, pero vuelve a crecer cada año: llega a USD " + num(-d.brecha[d.brecha.length - 1], 1) + " millones en " + d.xs[d.xs.length - 1] + " (" + num(d.brecha[d.brecha.length - 1] / d.brecha[kp], 1) + " veces más).</p>" : ""
     });
-    graficoBarras(document.getElementById("g-insuficiencia"), d.xs, d.brecha, { inicioProy: D.inicioProyeccion, titulo: "Insuficiencia anual de financiamiento",
+    if (cs.insuf) graficoBarras(cs.insuf, d.xs, d.brecha, { inicioProy: D.inicioProyeccion, titulo: "Insuficiencia anual de financiamiento",
       nota: "<p class='nota-graf'>Los valores negativos son el faltante de cada año: el gasto que los aportes no alcanzan a cubrir.</p>" });
     // Crecimiento relativo: índice con base en el primer año proyectado.
     var i0 = Math.max(0, kp), xs = d.xs.slice(i0), ii = d.ing.slice(i0).map(function (v) { return v / d.ing[i0] * 100; }), gi = d.gasto.slice(i0).map(function (v) { return v / d.gasto[i0] * 100; });
     var nAn = xs.length - 1, ci = ii[nAn] / 100, cg = gi[nAn] / 100;
-    graficoBrecha(document.getElementById("g-crecimiento"), xs, ii, gi, {
+    if (cs.crec) graficoBrecha(cs.crec, xs, ii, gi, {
       min: 95, inicioProy: null, titulo: "Crecimiento relativo", nIng: "Índice de ingreso", nGasto: "Índice de gasto",
       fmt: function (v) { return num(v, 1); }, fmtBrecha: function (v) { return v ? num(v, 1) + " pts" : "0"; },
       nota: "<p class='nota-graf'>Índice " + xs[0] + " = 100. Crecimiento acumulado del ingreso: " + num((ci - 1) * 100, 2) + " %; del gasto: " + num((cg - 1) * 100, 2) + " %. Tasa anual compuesta del ingreso: " + num((Math.pow(ci, 1 / nAn) - 1) * 100, 2) + " %; del gasto: " + num((Math.pow(cg, 1 / nAn) - 1) * 100, 2) + " %. El gasto crece casi el doble de rápido que el ingreso, por eso la brecha se abre cada año.</p>"
@@ -188,17 +189,18 @@
 
   // ───────── Balances por año del IVM ─────────
   var S = window.SERIES;
-  function pintarBalances(esc, desde, hasta) {
+  function pintarBalances(esc, desde, hasta, cont) {
     if (!S || !S[esc].beneficios) return;
     var x = S[esc], xs = [], ing = [], egr = [], idx = [];
     S.anios.forEach(function (a, i) { if (a >= desde && a <= hasta) { xs.push(a); idx.push(i); } });
     idx.forEach(function (i) { ing.push(x.aportes[i] + x.estatal[i] + x.excedente[i]); egr.push(x.beneficios[i] + x.admin[i]); });
     var miles = function (v) { return num(v / 1000, 1); };
-    graficoBrecha(document.getElementById("g-ivm-brecha"), xs, ing, egr, {
+    graficoBrecha(cont || document.getElementById("g-ivm-brecha"), xs, ing, egr, {
       titulo: "Ingresos y egresos del IVM", nIng: "Ingresos (aportes + Estado + excedente adm.)", nGasto: "Egresos (pensiones + gasto adm.)",
       fmt: miles, fmtBrecha: miles, fmtEje: function (v) { return num(v / 1000); },
       nota: "<p class='nota-graf'>Miles de millones de USD. La brecha es el balance corriente de cada año: pasa de USD " + num(-(ing[0] - egr[0]), 0) + " millones en " + xs[0] + " a USD " + num(-(ing[ing.length - 1] - egr[egr.length - 1]), 0) + " millones en " + xs[xs.length - 1] + ".</p>"
     });
+    if (cont) return;
     var cab = ["Año", "Aportes", "Aporte estatal", "Excedente gasto adm.", "Beneficios", "Gasto adm.", "Balance corriente", "Balance capitalizado"];
     var filas = [];
     S.anios.forEach(function (a, i) {
@@ -227,6 +229,7 @@
   grupo("sel-bal", function (d) { bal.desde = +d.desde; bal.hasta = +d.hasta; pintarBalances(bal.esc, bal.desde, bal.hasta); });
   pintarDecimas(rangoDec.desde, rangoDec.hasta);
   pintarBalances(bal.esc, bal.desde, bal.hasta);
+  window.GRAFICOS = { decimas: pintarDecimas, balances: pintarBalances, barras: graficoBarras };
 })();
 
 // Índice del tablero: desplazamiento suave sin cambiar el hash (el hash se usa para enlazar preguntas).
@@ -283,4 +286,75 @@
   var pend = null;
   new MutationObserver(function () { if (!pend) pend = setTimeout(function () { pend = null; agregar(); }, 50); })
     .observe(document.body, { childList: true, subtree: true });
+})();
+
+// ───────── Gráficos dentro de las preguntas ─────────
+(function () {
+  var VERDE = "#1d8a5a", ROJO = "#b4432f";
+  var colorSigno = function (v) { return v < 0 ? ROJO : VERDE; };
+  var M = function (v) { return (v < 0 ? "−" : "+") + Math.abs(v).toLocaleString("es-EC", { minimumFractionDigits: 0, maximumFractionDigits: 0 }); };
+  var leyendaSigno = "<div class='leyenda'><span><i style='background:" + ROJO + "'></i>Déficit</span><span><i style='background:" + VERDE + "'></i>Superávit</span></div>";
+  function tablaSimple(cab, filas) {
+    return "<details class='tabla-datos'><summary>Ver tabla de valores</summary><div class='tabla-scroll'><table><tr>" + cab.map(function (c) { return "<th>" + c + "</th>"; }).join("") + "</tr>" +
+      filas.map(function (f) { return "<tr>" + f.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>"; }).join("") + "</table></div></details>";
+  }
+  function escenarios(cont, nombres, vals, unidad, nota) {
+    window.GRAFICOS.barras(cont, nombres, vals, { color: colorSigno, fmt: M, leyenda: leyendaSigno,
+      nota: nota ? "<p class='nota-graf'>" + nota + "</p>" : "",
+      tabla: tablaSimple(["Escenario", unidad], nombres.map(function (n, i) { return [n, vals[i].toLocaleString("es-EC", { minimumFractionDigits: 2, maximumFractionDigits: 2 })]; })) });
+  }
+  var R = {
+    "cap": ["Reservas del IVM (balance capitalizado, millones de USD)", function (c) { window.graficoSeries(c, "capitalizado", 2025, 2034); }],
+    "cor": ["Déficit anual del IVM (balance corriente, millones de USD)", function (c) { window.graficoSeries(c, "corriente", 2026, 2040); }],
+    "ivm-brecha": ["Ingresos frente a egresos del IVM sin reforma (miles de millones de USD)", function (c) { window.GRAFICOS.balances("base", 2026, 2064, c); }],
+    "decimas-brecha": ["Décimas pensiones: ingreso y gasto (millones de USD)", function (c) { window.GRAFICOS.decimas(2022, 2031, { brecha: c }); }],
+    "decimas-insuf": ["Décimas pensiones: insuficiencia anual (millones de USD)", function (c) { window.GRAFICOS.decimas(2022, 2031, { insuf: c }); }],
+    "decimas-cob": ["Décimas pensiones: cobertura del gasto", function (c) { window.GRAFICOS.decimas(2022, 2031, { cob: c }); }],
+    "decimas-crec": ["Décimas pensiones: crecimiento relativo del ingreso y del gasto", function (c) { window.GRAFICOS.decimas(2022, 2031, { crec: c }); }],
+    "ivm24-esc": ["IVM, valuación 2024: balance actuarial por escenario (millones de USD, 2025–2064)", function (c) {
+      escenarios(c, ["Optimista", "Base", "Pesimista", "Legal", "Reforma integral", "Reforma urgente", "Comisión 2023"],
+        [-109377.78, -168543.90, -250351.96, -110951.98, 12399.40, -29092.22, -26657.06], "Millones de USD",
+        "Solo la reforma integral (21 medidas) deja al fondo con superávit hasta 2064.");
+    }],
+    "ivm24-soporte": ["IVM: afiliados activos por cada pensionista (tasa de soporte)", function (c) {
+      window.GRAFICOS.barras(c, ["2012", "2021", "2024", "2064"], [9.00, 4.82, 4.31, 1.11], {
+        color: function (v) { return v < 3 ? ROJO : "#1b4f80"; }, fmt: function (v) { return v.toLocaleString("es-EC", { minimumFractionDigits: 2 }); },
+        leyenda: "<div class='leyenda'><span><i style='background:#1b4f80'></i>Sobre el umbral crítico (3)</span><span><i style='background:" + ROJO + "'></i>Bajo el umbral crítico</span></div>",
+        nota: "<p class='nota-graf'>Por debajo de 2 hacia 2045. El umbral crítico es 3 afiliados por pensionista.</p>",
+        tabla: tablaSimple(["Año", "Tasa de soporte"], [["2012", "9,00"], ["2021", "4,82"], ["2024", "4,31"], ["2045", "menos de 2"], ["2064", "1,11"]]) });
+    }],
+    "sal24-esc": ["Seguro de Salud, valuación 2024: balance a 2034 por escenario (millones de USD)", function (c) {
+      escenarios(c, ["Legal", "Alternativo", "Base", "Pesimista", "Reforma integral"], [11774.42, -320.85, -8428.23, -8714.23, 292.24], "Millones de USD",
+        "El escenario legal supone que el Estado paga el 100 % de sus obligaciones; el base, que no paga.");
+    }],
+    "ssc24-esc": ["Seguro Social Campesino, valuación 2024: balance por escenario (millones de USD, 2024–2044)", function (c) {
+      escenarios(c, ["Optimista", "Base", "Pesimista", "Legal", "Reforma integral", "Reforma urgente"], [-119.79, -1744.78, -3066.92, -1404.69, 873.25, 826.77], "Millones de USD");
+    }],
+    "ces24-esc": ["Cesantía, valuación 2024: superávit actuarial por escenario (millones de USD, 2025–2064)", function (c) {
+      escenarios(c, ["Legal", "Pesimista", "Optimista", "Reforma integral", "Reforma urgente"], [5643.13, 4387.60, 6795.22, 12902.80, 7035.10], "Millones de USD");
+    }],
+    "rtr24-esc": ["Riesgos del Trabajo, valuación 2024: superávit actuarial por escenario (millones de USD, 2025–2064)", function (c) {
+      escenarios(c, ["Legal", "Base", "Pesimista", "Reforma integral", "Reforma urgente"], [3612.10, 3394.80, 2978.59, 2682.05, 2195.83], "Millones de USD");
+    }],
+    "des24-esc": ["Desempleo, valuación 2024: superávit actuarial por escenario (millones de USD, 2025–2064)", function (c) {
+      escenarios(c, ["Legal", "Reforma integral", "Reforma urgente"], [4232.37, 2008.95, 2205.37], "Millones de USD");
+    }]
+  };
+  function pintar(raiz) {
+    [].forEach.call((raiz || document).querySelectorAll(".graf-preg:not([data-ok])"), function (g) {
+      var d = g.closest("details");
+      if (d && !d.open) return;
+      var r = R[g.dataset.g];
+      g.dataset.ok = "1";
+      if (!r) { g.remove(); return; }
+      g.innerHTML = "<h5>" + r[0] + "</h5><div class='chart'></div>";
+      r[1](g.querySelector(".chart"));
+    });
+  }
+  document.addEventListener("toggle", function (e) { if (e.target.open) pintar(e.target); }, true);
+  pintar();
+  var pend = null;
+  new MutationObserver(function () { if (!pend) pend = setTimeout(function () { pend = null; pintar(); }, 60); })
+    .observe(document.getElementById("list") || document.body, { childList: true, subtree: true });
+  window.addEventListener("beforeprint", function () { pintar(); });
 })();
