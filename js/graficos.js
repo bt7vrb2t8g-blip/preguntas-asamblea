@@ -314,7 +314,7 @@
     "ivm24-esc": ["IVM, valuación 2024: balance actuarial por escenario (millones de USD, 2025–2064)", function (c) {
       escenarios(c, ["Optimista", "Base", "Pesimista", "Legal", "Reforma integral", "Reforma urgente", "Comisión 2023"],
         [-109377.78, -168543.90, -250351.96, -110951.98, 12399.40, -29092.22, -26657.06], "Millones de USD",
-        "Solo la reforma integral (21 medidas) deja al fondo con superávit hasta 2064.");
+        "Solo la reforma integral deja al fondo con superávit hasta 2064.");
     }],
     "ivm24-soporte": ["IVM: afiliados activos por cada pensionista (tasa de soporte)", function (c) {
       window.GRAFICOS.barras(c, ["2012", "2021", "2024", "2064"], [9.00, 4.82, 4.31, 1.11], {

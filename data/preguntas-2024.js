@@ -9,9 +9,9 @@ window.PREGUNTAS = (window.PREGUNTAS || []).concat([
     tema: "Valuación IVM 2024",
     estudios: ["IVM"],
     pregunta: "¿Qué dice la valuación actuarial del IVM con corte 2024 sobre la situación del fondo?",
-    corta: "En el escenario base, el IVM tiene un déficit actuarial de USD 168.543,90 millones en 40 años (2025–2064). Las reservas alcanzan hasta 2028 y el primer año con déficit sería 2029. Para equilibrarse necesitaría una prima de 32,83 %, frente al 11,06 % que aportan hoy los afiliados en relación de dependencia.",
+    corta: "En el escenario base, el IVM tiene un déficit actuarial de USD 168.543,90 millones en 40 años (2025–2064). El último año con reserva positiva es 2028. Para equilibrarse necesitaría una prima de 32,83 %, frente al 11,06 % que aportan hoy los afiliados en relación de dependencia.",
     detalle: "<p>La valuación usa un horizonte de 40 años y una tasa actuarial de 6,25 %. La reserva inicial del escenario base es de USD 5.391,79 millones, porque no cuenta la deuda del Gobierno (41,66 % del activo) ni la propiedad y equipo (3,90 %).</p><p>La prima de equilibrio de 32,83 % se reparte así: 28,51 % para las 12 pensiones, 2,38 % para la décima tercera, 1,80 % para la décima cuarta y 0,14 % para auxilios de funerales.</p><p>El estudio fue aprobado por el actuario externo con el Oficio O-CAN/CEC-1047/2026 del 13 de octubre de 2026.</p>",
-    cifras: ["Déficit actuarial base: USD 168.543,90 M", "Prima de equilibrio: 32,83 %", "Reservas hasta: 2028", "Aporte actual (dependientes): 11,06 %"],
+    cifras: ["Déficit actuarial base: USD 168.543,90 M", "Prima de equilibrio: 32,83 %", "Último año con reserva positiva: 2028", "Aporte actual (dependientes): 11,06 %"],
     fuente: "Valuación actuarial IVM, corte 31-12-2024, resumen ejecutivo",
     critica: true
   },
@@ -20,13 +20,13 @@ window.PREGUNTAS = (window.PREGUNTAS || []).concat([
     tema: "Valuación IVM 2024",
     estudios: ["IVM"],
     pregunta: "¿Cuáles son los escenarios de la valuación IVM 2024 y qué resultado da cada uno?",
-    corta: "Hay cuatro escenarios sin reforma y tres con reforma. Sin reforma, todos dan déficit: el pesimista llega a USD 250.351,96 millones y agota las reservas en 2025. Solo la reforma integral, con 21 medidas, deja al fondo con superávit hasta 2064.",
-    detalle: "<table class='tabla-simple'><thead><tr><th>Escenario</th><th>Balance actuarial</th><th>Prima de equilibrio</th><th>Reservas hasta</th></tr></thead><tbody>" +
+    corta: "Hay cuatro escenarios sin reforma y tres con reforma. Sin reforma, todos dan déficit: el pesimista llega a USD 250.351,96 millones y su último año con reserva positiva es 2025. Solo la reforma integral deja al fondo con superávit hasta 2064.",
+    detalle: "<table class='tabla-simple'><thead><tr><th>Escenario</th><th>Balance actuarial</th><th>Prima de equilibrio</th><th>Último año con reserva positiva</th></tr></thead><tbody>" +
       "<tr><td>Optimista</td><td>−USD 109.377,78 M</td><td>25,10 %</td><td>2032</td></tr>" +
       "<tr><td>Base</td><td>−USD 168.543,90 M</td><td>32,83 %</td><td>2028</td></tr>" +
       "<tr><td>Pesimista</td><td>−USD 250.351,96 M</td><td>43,51 %</td><td>2025</td></tr>" +
       "<tr><td>Legal</td><td>−USD 110.951,98 M</td><td>25,31 %</td><td>2031</td></tr>" +
-      "<tr><td>Reforma integral (21 medidas)</td><td>+USD 12.399,40 M</td><td>24,31 % tripartita</td><td>2064</td></tr>" +
+      "<tr><td>Reforma integral</td><td>+USD 12.399,40 M</td><td>24,31 % tripartita</td><td>2064</td></tr>" +
       "<tr><td>Reforma urgente (5 medidas)</td><td>−USD 29.092,22 M</td><td>28,63 %</td><td>2038</td></tr>" +
       "<tr><td>Propuesta Comisión Interdisciplinaria (2023)</td><td>−USD 26.657,06 M</td><td>23,59 %</td><td>2036</td></tr>" +
       "</tbody></table><p>El escenario optimista parte de una reserva de USD 10.412,29 millones, porque sí cuenta la deuda del Gobierno.</p>",
@@ -38,7 +38,7 @@ window.PREGUNTAS = (window.PREGUNTAS || []).concat([
     tema: "Valuación IVM 2024",
     estudios: ["IVM"],
     pregunta: "¿Qué propone la reforma integral del IVM y quién pagaría?",
-    corta: "La reforma integral reúne 21 medidas y es la única que deja superávit (USD 12.399,40 millones hasta 2064). Su prima tripartita es de 24,31 %: 14,59 % entre trabajadores y empleadores y 9,72 % a cargo del Estado.",
+    corta: "La reforma integral, un conjunto de medidas paramétricas y estructurales (sección 10.3 del estudio), es la única que deja superávit (USD 12.399,40 millones hasta 2064). Su prima tripartita es de 24,31 %: 14,59 % entre trabajadores y empleadores y 9,72 % a cargo del Estado.",
     detalle: "<p>Entre las medidas están: cambiar los requisitos de edad y de años de aporte, que no se modifican desde 2001; calcular la pensión con toda la historia laboral y no con los 5 mejores años; revisar los coeficientes de 30 a 40 años de aportes, la pensión mínima y el auxilio de funerales; financiar las 14 prestaciones; crear una prima de sostenibilidad; que el Estado pague lo que debe; y que el MSP revise las pensiones por discapacidad.</p><p>El estudio recuerda que, según el artículo 120, numeral 6 de la Constitución, la reforma de la ley corresponde a la Asamblea Nacional.</p>",
     cifras: ["Medidas: 21", "Prima tripartita: 24,31 %", "Trabajadores + empleadores: 14,59 %", "Estado: 9,72 %"],
     fuente: "Valuación actuarial IVM, corte 31-12-2024, resumen ejecutivo y recomendaciones"
@@ -48,9 +48,9 @@ window.PREGUNTAS = (window.PREGUNTAS || []).concat([
     tema: "Valuación IVM 2024",
     estudios: ["IVM"],
     pregunta: "Si no se aprueba la reforma integral, ¿qué es la reforma urgente?",
-    corta: "Son 5 medidas mínimas que retrasan el agotamiento de reservas hasta 2038, pero no cierran el déficit: el balance sigue en −USD 29.092,22 millones y la prima de equilibrio sería 28,63 %.",
-    detalle: "<ul><li><b>Coeficiente de Sostenibilidad Demográfica</b> de al menos 1,2, para mantener una tasa de soporte mínima de 2 afiliados por pensionista.</li><li><b>Base de aportación</b> que incluya décimos, horas extra, comisiones y otros ingresos.</li><li><b>Base de cálculo</b> de la pensión con toda la historia laboral en lugar de los 5 mejores años.</li><li><b>Tope a los coeficientes</b>: no más de 0,85 desde los 37 años de aporte.</li><li><b>Prima de 13,70 %</b>: se reasignan 0,14 % de Riesgos del Trabajo, 0,30 % de Desempleo y 0,20 % de gastos administrativos, y luego se suben 0,20 puntos al año durante 10 años, repartidos entre trabajador y empleador.</li></ul>",
-    cifras: ["Reservas hasta: 2038", "Balance: −USD 29.092,22 M", "Prima inicial propuesta: 13,70 %"],
+    corta: "Son 5 medidas mínimas que llevan el último año con reserva positiva hasta 2038, pero no cierran el déficit: el balance sigue en −USD 29.092,22 millones y la prima de equilibrio sería 28,63 %.",
+    detalle: "<ul><li><b>Coeficiente de Sostenibilidad Demográfica</b> de al menos 1,2. El estudio advierte que este valor no asegura mantener una tasa de soporte mínima de 2 afiliados por pensionista.</li><li><b>Base de aportación</b> que incluya décimos, horas extra, comisiones y otros ingresos, sin fondos de reserva ni utilidades.</li><li><b>Base de cálculo</b> de la pensión con toda la historia laboral en lugar de los 5 mejores años.</li><li><b>Tope a los coeficientes</b>: no más de 0,85 desde los 37 años de aporte.</li><li><b>Prima de 13,70 %</b>: se reasignan 0,14 % de Riesgos del Trabajo, 0,30 % de Desempleo y 0,20 % de gastos administrativos, y luego se suben 0,20 puntos al año durante 10 años, repartidos entre trabajador y empleador.</li></ul>",
+    cifras: ["Último año con reserva positiva: 2038", "Balance: −USD 29.092,22 M", "Prima inicial propuesta: 13,70 %"],
     fuente: "Valuación actuarial IVM, corte 31-12-2024, sección 10.4"
   },
   {
@@ -79,7 +79,7 @@ window.PREGUNTAS = (window.PREGUNTAS || []).concat([
     tema: "Valuación IVM 2024",
     estudios: ["IVM"],
     pregunta: "¿Cuánto pesan las pensiones en la economía del país y cuánto pesarán?",
-    corta: "Entre 2012 y 2024 las pensiones del IVM costaron en promedio el 1,36 % del PIB, más que Defensa (1,32 %). Sin cambios, llegarían al 8,78 % del PIB en 2064, más que el gasto proyectado en Educación (4,97 %) y Salud (3,48 %) juntos.",
+    corta: "Entre 2012 y 2024 las pensiones del IVM costaron en promedio el 1,36 % del PIB, más que Defensa (1,32 %). Sin cambios, llegarían al 8,78 % del PIB en 2064, por encima de lo asignado en la proforma 2024 a Educación (4,97 %) y a Salud (3,48 %).",
     detalle: "<p>El patrimonio del fondo cubría en 2024 apenas 1,74 dólares por cada dólar de pensiones pagadas en el año.</p><p>Las pensiones de vejez son el 85,93 % del gasto en prestaciones y crecen cerca de 11 % al año.</p>",
     cifras: ["Pensiones 2012–2024: 1,36 % del PIB", "Pensiones 2064: 8,78 % del PIB", "Cobertura del patrimonio: 1,74 USD por USD de pensiones"],
     fuente: "Valuación actuarial IVM, corte 31-12-2024, contexto fiscal"
@@ -90,8 +90,8 @@ window.PREGUNTAS = (window.PREGUNTAS || []).concat([
     estudios: ["IVM"],
     pregunta: "¿Cuáles son las causas históricas del deterioro del IVM según el estudio?",
     corta: "El estudio señala cuatro causas: el Estado no pagó su 40 % de las pensiones entre 2015 y 2018 (ni siquiera se registró como deuda); las tasas de las resoluciones C.D. 501 y 515 quedaron por debajo del 9,74 % de la C.D. 081; la Corte declaró inconstitucional el aporte de jubilados para las décimas pensiones; y nunca se aplicó el alza de prima recomendada.",
-    detalle: "<p>El 0,5 % fijado por la C.D. 609 cubre solo el 6,87 % del gasto en décimas pensiones y funerales; antes los jubilados cubrían el 18,82 %.</p><p>Las pensiones por discapacidad pasaron de 186 en 2014 a 14.076 en 2024 (+7.467,74 %). La tasa de reemplazo promedio es de 86,60 %, con casos sobre el 100 %, porque la pensión se calcula con los 5 mejores años.</p>",
-    cifras: ["Pensiones por discapacidad 2014: 186", "Pensiones por discapacidad 2024: 14.076", "Tasa de reemplazo promedio: 86,60 %"],
+    detalle: "<p>El 0,5 % fijado por la C.D. 609 cubre solo el 6,87 % del gasto en décimas pensiones y funerales; antes los jubilados cubrían el 18,82 %.</p><p>Desde que rige la jubilación especial de vejez por discapacidad (2015), los jubilados pasaron de 186 en 2014 a 14.076 en 2024 (+7.467,74 %). La tasa de reemplazo promedio es de 86,60 %, con casos sobre el 100 %, porque la pensión se calcula con los 5 mejores años.</p>",
+    cifras: ["Jubilados especiales por discapacidad 2014: 186", "Jubilados especiales por discapacidad 2024: 14.076", "Tasa de reemplazo promedio: 86,60 %"],
     fuente: "Valuación actuarial IVM, corte 31-12-2024, diagnóstico histórico",
     critica: true
   },
@@ -101,7 +101,7 @@ window.PREGUNTAS = (window.PREGUNTAS || []).concat([
     estudios: ["IVM"],
     pregunta: "¿Por qué el estudio no cuenta la deuda del Gobierno como parte de la reserva?",
     corta: "Porque no es dinero disponible para pagar pensiones. En el escenario base, la reserva es de USD 5.391,79 millones sin la deuda del Gobierno (41,66 % del activo) ni la propiedad y equipo (3,90 %). Si el Estado pagara, el escenario optimista parte de USD 10.412,29 millones y las reservas durarían hasta 2032.",
-    detalle: "<p>Es la diferencia principal entre el escenario base (reservas hasta 2028) y el optimista (hasta 2032).</p>",
+    detalle: "<p>Es la diferencia principal entre el escenario base (último año con reserva positiva: 2028) y el optimista (2032).</p>",
     cifras: ["Reserva base: USD 5.391,79 M", "Reserva optimista: USD 10.412,29 M", "Deuda del Gobierno: 41,66 % del activo"],
     fuente: "Valuación actuarial IVM, corte 31-12-2024, resumen ejecutivo",
     critica: true
@@ -154,7 +154,7 @@ window.PREGUNTAS = (window.PREGUNTAS || []).concat([
     tema: "Seguro de Salud",
     estudios: ["SAL"],
     pregunta: "¿Por qué el patrimonio del Seguro de Salud dice USD 11.613 millones pero el estudio usa USD 286 millones?",
-    corta: "Porque los estados financieros no son confiables. El patrimonio contable de USD 11.613,21 millones no es real; la reserva estimada es de USD 286,01 millones (memorando IESS-DSGSIF-2024-7400-M). Hay anticipos por USD 6.350 millones pendientes de liquidar y un retraso de unos 5 años en auditoría médica.",
+    corta: "Porque los estados financieros no son confiables. El patrimonio contable de USD 11.613,21 millones no es real; la reserva estimada es de USD 286,01 millones (memorando IESS-DSGSIF-2024-7400-M). Hay anticipos por USD 6.350 millones, registrados al 2020, pendientes de liquidar, y la facturación con pertinencia médica lleva un retraso de unos 5 años.",
     detalle: "<p>Los datos están repartidos en 7 bases distintas (MIS-AS400, SOAM, PROSICK, AUDITAM, ESPOLTEL1, ESPOLTEL2 y ESPE), lo que impide conocer el costo real de las atenciones.</p>",
     cifras: ["Patrimonio contable: USD 11.613,21 M", "Reserva real estimada: USD 286,01 M", "Anticipos pendientes: USD 6.350 M"],
     fuente: "Valuación actuarial SAL, corte 31-12-2024, situación actual",
@@ -165,7 +165,7 @@ window.PREGUNTAS = (window.PREGUNTAS || []).concat([
     tema: "Seguro de Salud",
     estudios: ["SAL"],
     pregunta: "¿Qué pasa si el Estado paga lo que le corresponde al Seguro de Salud?",
-    corta: "En el escenario legal, con el Estado pagando el 100 % de sus obligaciones, el seguro tendría un superávit de USD 11.774,42 millones a 2034 y le bastaría una prima de 4,71 %. En el escenario alternativo, donde el Estado paga una prima, el déficit baja a USD 320,85 millones y las reservas llegan a 2031.",
+    corta: "En el escenario legal, con el Estado pagando el 100 % de sus obligaciones, el seguro tendría un superávit de USD 11.774,42 millones a 2034 y le bastaría una prima de 4,71 %. En el escenario alternativo, donde el Estado paga una prima, el déficit baja a USD 320,85 millones y el último año con reserva positiva es 2031.",
     detalle: "<p>En el escenario alternativo el Estado aporta el 10,94 % de la masa de pensiones como prima para la atención de jubilados, más 0,72 % para los hijos menores de 18 años.</p><p>En el pesimista, sin reserva inicial, el déficit es de USD 8.714,23 millones.</p>",
     cifras: ["Legal: +USD 11.774,42 M", "Alternativo: −USD 320,85 M", "Base: −USD 8.428,23 M", "Pesimista: −USD 8.714,23 M"],
     fuente: "Valuación actuarial SAL, corte 31-12-2024, escenarios"
@@ -238,16 +238,16 @@ window.PREGUNTAS = (window.PREGUNTAS || []).concat([
     tema: "Otros seguros del IESS",
     estudios: ["SSC"],
     pregunta: "¿Cuál es la situación del Seguro Social Campesino según la valuación 2024?",
-    corta: "Tiene déficit en todos los escenarios sin reforma (horizonte 2024–2044). En el base, el déficit es de USD 1.744,78 millones y las reservas duran hasta 2031; en el pesimista, USD 3.066,92 millones y hasta 2028. Con la reforma integral pasaría a un superávit de USD 873,25 millones.",
-    detalle: "<table class='tabla-simple'><thead><tr><th>Escenario</th><th>Balance actuarial</th><th>Reservas hasta</th><th>Aporte de equilibrio</th></tr></thead><tbody>" +
+    corta: "Tiene déficit en todos los escenarios sin reforma (horizonte 2024–2044). En el base, el déficit es de USD 1.744,78 millones y el último año con reserva positiva es 2031; en el pesimista, USD 3.066,92 millones y 2028. Con la reforma integral pasaría a un superávit de USD 873,25 millones.",
+    detalle: "<table class='tabla-simple'><thead><tr><th>Escenario</th><th>Balance actuarial</th><th>Último año con reserva positiva</th><th>Aporte de equilibrio</th></tr></thead><tbody>" +
       "<tr><td>Optimista</td><td>−USD 119,79 M</td><td>2043</td><td>4,27 %</td></tr>" +
       "<tr><td>Base</td><td>−USD 1.744,78 M</td><td>2031</td><td>26,88 %</td></tr>" +
       "<tr><td>Pesimista</td><td>−USD 3.066,92 M</td><td>2028</td><td>45,28 %</td></tr>" +
       "<tr><td>Legal</td><td>−USD 1.404,69 M</td><td>2033</td><td>22,15 %</td></tr>" +
-      "<tr><td>Reforma integral</td><td>+USD 873,25 M</td><td>después de 2044</td><td>—</td></tr>" +
-      "<tr><td>Reforma urgente</td><td>+USD 826,77 M</td><td>después de 2044</td><td>—</td></tr>" +
+      "<tr><td>Reforma integral</td><td>+USD 873,25 M</td><td>posterior a 2044</td><td>—</td></tr>" +
+      "<tr><td>Reforma urgente</td><td>+USD 826,77 M</td><td>posterior a 2044</td><td>—</td></tr>" +
       "</tbody></table><p>El aporte de equilibrio es lo que tendrían que pagar las familias campesinas, siempre que el Estado pague la atención de jubilados y enfermedades catastróficas. Como esas familias no pueden pagar esas tasas, el costo recaería en otros aportantes.</p>",
-    cifras: ["Déficit base: USD 1.744,78 M", "Reservas hasta: 2031", "Reforma integral: +USD 873,25 M"],
+    cifras: ["Déficit base: USD 1.744,78 M", "Último año con reserva positiva: 2031", "Reforma integral: +USD 873,25 M"],
     fuente: "Valuación actuarial SSC, corte 31-12-2024, conclusiones",
     critica: true
   },

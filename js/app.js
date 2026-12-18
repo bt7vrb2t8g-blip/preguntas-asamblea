@@ -80,7 +80,7 @@
     gobierno: ["estado", "pge"], fiscal: ["pge", "estado"], presupuesto: ["pge"], estado: ["estado", "pge"],
     sueldo: ["sueldo", "remuneracion", "salario"], salario: ["salario", "sueldo", "sbu"], decimos: ["decimo"], decimo: ["decimo"],
     plata: ["usd", "ingreso"], dinero: ["usd", "ingreso", "recursos"], recaudacion: ["recaud", "ingreso"],
-    reservas: ["reserva", "capitalizado"], quiebra: ["agota", "reserva", "deficit"], agotamiento: ["agota"], acaba: ["agota"], acaban: ["agota"],
+    reservas: ["reserva", "capitalizado"], quiebra: ["reserva positiva", "deficit"], agotamiento: ["reserva positiva"], agota: ["reserva positiva"], acaba: ["reserva positiva"], acaban: ["reserva positiva"],
     deuda: ["deuda", "40 %", "no pag"], mora: ["mora"], empleadores: ["patronal", "empleador"], empresas: ["patronal", "empleador", "privado"],
     trabajadores: ["trabajador", "afiliado", "personal"], afiliados: ["afiliado"], campesino: ["campesino", "ssc"],
     salud: ["salud"], valuacion: ["valuacion", "2024"], desempleo: ["desempleo"], riesgos: ["riesgos del trabajo", "rtr"], cesantia: ["cesantia"],
