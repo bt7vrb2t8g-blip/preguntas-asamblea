@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preguntas y respuestas: reforma del IVM ante la Asamblea Nacional</title>
+  <meta name="description" content="Banco de preguntas y respuestas sustentadas en los estudios actuariales del IESS para la defensa ante la Asamblea Nacional.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="eyebrow">Defensa ante la Asamblea Nacional</p>
+      <h1>Preguntas y respuestas sobre la reforma del IVM</h1>
+      <p class="lead">Respuestas sustentadas en los estudios actuariales del IESS y en las respuestas oficiales a la Asamblea. Cada respuesta indica su fuente.</p>
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-view="preguntas" role="tab">Preguntas</button>
+        <button class="tab" data-view="cifras" role="tab">Cifras clave</button>
+        <button class="tab" data-view="ensayo" role="tab">Modo ensayo</button>
+        <button class="tab" data-view="estudios" role="tab">Fuentes</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- PREGUNTAS -->
+    <section id="view-preguntas" class="view active">
+      <div class="toolbar">
+        <input id="q" type="search" placeholder="Buscar: décimos, pensión, PGE, deuda del Estado, 2030…" autocomplete="off" aria-label="Buscar preguntas">
+        <select id="f-estudio" aria-label="Filtrar por fuente"><option value="">Todas las fuentes</option></select>
+        <label class="check"><input type="checkbox" id="f-criticas"> Solo preguntas difíciles</label>
+        <button id="btn-expand" class="ghost" type="button">Expandir todo</button>
+        <button id="btn-print" class="ghost" type="button">Imprimir</button>
+      </div>
+      <div id="chips" class="chips" aria-label="Temas"></div>
+      <p id="count" class="count"></p>
+      <div id="list"></div>
+    </section>
+
+    <!-- CIFRAS -->
+    <section id="view-cifras" class="view">
+      <h2>Cifras clave: escenario base frente a reforma</h2>
+      <div id="kpis" class="kpis"></div>
+      <div class="card chart-card">
+        <h3>Reservas del fondo IVM (balance capitalizado)</h3>
+        <p class="muted">Millones de USD al 31 de diciembre de cada año. Debajo de cero, las reservas se agotaron: en 2030 sin reforma y en 2032 con reforma.</p>
+        <div id="chart-cap" class="chart"></div>
+      </div>
+      <div class="card chart-card">
+        <h3>Déficit anual (balance corriente)</h3>
+        <p class="muted">Millones de USD. La reforma reduce el faltante anual desde 2027, pero no lo elimina.</p>
+        <div id="chart-cor" class="chart"></div>
+      </div>
+      <p class="muted small">Fuente: Informe Actuarial IESS-DAIE-2026-INF-35, tablas 3.2 y 3.4.</p>
+    </section>
+
+    <!-- ENSAYO -->
+    <section id="view-ensayo" class="view">
+      <h2>Modo ensayo</h2>
+      <p class="muted">Lee la pregunta, responde en voz alta y luego muestra la respuesta para compararla.</p>
+      <div class="toolbar">
+        <label class="check"><input type="checkbox" id="e-criticas" checked> Solo preguntas difíciles</label>
+        <button id="e-next" type="button">Otra pregunta</button>
+      </div>
+      <div id="flash" class="card flash"></div>
+    </section>
+
+    <!-- ESTUDIOS -->
+    <section id="view-estudios" class="view">
+      <h2>Fuentes</h2>
+      <p class="muted">Las fuentes marcadas como «pendiente» todavía no tienen preguntas cargadas.</p>
+      <div id="estudios" class="estudios"></div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Herramienta de preparación interna. Verifique cada cifra con el documento fuente antes de citarla.</p>
+  </footer>
+
+  <script src="data/estudios.js"></script>
+  <script src="data/series.js"></script>
+  <script src="data/preguntas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
