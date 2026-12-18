@@ -26,17 +26,20 @@ window.ESTUDIOS = [
     fecha: "Diciembre 2026",
     estado: "cargado"
   },
-  { id: "IVM", sigla: "IVM", nombre: "Valuación actuarial del Seguro de Invalidez, Vejez y Muerte", documento: "Valuación actuarial con corte al 31-12-2024", fecha: "2024", estado: "pendiente" },
-  { id: "SAL", sigla: "SAL", nombre: "Valuación actuarial del Seguro General de Salud Individual y Familiar", documento: "Valuación actuarial con corte al 31-12-2024", fecha: "2024", estado: "pendiente" },
-  { id: "CES", sigla: "CES", nombre: "Valuación actuarial del Seguro de Cesantía", documento: "Valuación actuarial con corte al 31-12-2024", fecha: "2024", estado: "pendiente" },
-  { id: "SSC", sigla: "SSC", nombre: "Valuación actuarial del Seguro Social Campesino", documento: "Valuación actuarial con corte al 31-12-2024", fecha: "2024", estado: "pendiente" },
-  { id: "RTR", sigla: "RTR", nombre: "Valuación actuarial del Seguro General de Riesgos del Trabajo", documento: "Valuación actuarial con corte al 31-12-2024", fecha: "2024", estado: "pendiente" },
-  { id: "DES", sigla: "DES", nombre: "Valuación actuarial del Seguro de Desempleo", documento: "Valuación actuarial con corte al 31-12-2024", fecha: "2024", estado: "pendiente" }
+  { id: "IVM", sigla: "IVM", nombre: "Valuación actuarial del Seguro de Invalidez, Vejez y Muerte", documento: "Valuación actuarial IVM, corte 31-12-2024 (horizonte 2025–2064)", fecha: "Corte 31-12-2024", estado: "cargado" },
+  { id: "SAL", sigla: "SAL", nombre: "Valuación actuarial del Seguro General de Salud Individual y Familiar", documento: "Valuación actuarial SAL, corte 31-12-2024 (horizonte a 2034)", fecha: "Corte 31-12-2024", estado: "cargado" },
+  { id: "CES", sigla: "CES", nombre: "Valuación actuarial del Seguro de Cesantía", documento: "Valuación actuarial CES, corte 31-12-2024 (horizonte 2025–2064)", fecha: "Corte 31-12-2024", estado: "cargado" },
+  { id: "SSC", sigla: "SSC", nombre: "Valuación actuarial del Seguro Social Campesino", documento: "Valuación actuarial SSC, corte 31-12-2024 (horizonte 2024–2044)", fecha: "Corte 31-12-2024", estado: "cargado" },
+  { id: "RTR", sigla: "RTR", nombre: "Valuación actuarial del Seguro General de Riesgos del Trabajo", documento: "Valuación actuarial RTR, corte 31-12-2024 (horizonte 2025–2064)", fecha: "Corte 31-12-2024", estado: "cargado" },
+  { id: "DES", sigla: "DES", nombre: "Valuación actuarial del Seguro de Desempleo", documento: "Valuación actuarial DES, corte 31-12-2024 (horizonte 2025–2064)", fecha: "Corte 31-12-2024", estado: "cargado" }
 ];
 
 window.TEMAS = [
   "Diagnóstico del fondo",
   "La reforma de los décimos",
+  "Valuación IVM 2024",
+  "Seguro de Salud",
+  "Otros seguros del IESS",
   "Impacto en trabajadores",
   "Impacto en empleadores y Estado",
   "Pensiones y metodología de cálculo",
@@ -50,5 +53,8 @@ window.CIFRAS = [
   { etiqueta: "Agotamiento de reservas IVM", base: "2030", reforma: "2032", nota: "Primer año con balance capitalizado negativo" },
   { etiqueta: "Déficit actuarial (VP 31-12-2025)", base: "USD 177.786,98 M", reforma: "USD 160.240,80 M", nota: "Reducción de USD 17.546,18 M (−9,87 %)" },
   { etiqueta: "Índice de cobertura actuarial", base: "50,47 %", reforma: "55,44 %", nota: "+4,97 puntos porcentuales" },
+  { etiqueta: "Balance actuarial IVM 2025–2064 (valuación 2024)", kb: "Escenario base", kr: "Reforma integral", base: "−USD 168.543,90 M", reforma: "+USD 12.399,40 M", nota: "Reservas hasta 2028 sin reforma; hasta 2064 con las 21 medidas" },
+  { etiqueta: "Prima de equilibrio IVM (valuación 2024)", kb: "Escenario base", kr: "Reforma integral", base: "32,83 %", reforma: "24,31 % tripartita", nota: "Hoy aportan 11,06 % los afiliados en relación de dependencia" },
+  { etiqueta: "Balance del Seguro de Salud a 2034 (valuación 2024)", kb: "Escenario base", kr: "Reforma integral", base: "−USD 8.428,23 M", reforma: "+USD 292,24 M", nota: "Prima de equilibrio sin reforma: 7,56 %" },
   { etiqueta: "Costo patronal adicional para el PGE (2027)", base: "—", reforma: "USD 87,20 M", nota: "61,80 M por el décimo tercero y 25,40 M por el décimo cuarto" }
 ];

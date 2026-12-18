@@ -17,7 +17,7 @@ Aplicación web estática (sin servidor ni compilación) con las posibles pregun
 - Hojas de cálculo de respuesta a la Asamblea: Medidas, Causas del desfinanciamiento, Cálculos y Valores aporte.
 - Respuestas a los memorandos IESS-DG-2026-2935-M, 2950-M, 2995-M, 3066-M y 3067-M.
 
-Pendientes: valuaciones 2024 de IVM, Salud, Cesantía, Seguro Social Campesino, Riesgos del Trabajo y Desempleo.
+- Valuaciones actuariales con corte al 31-12-2024 de IVM, Salud, Cesantía, Seguro Social Campesino, Riesgos del Trabajo y Desempleo (preguntas en `data/preguntas-2024.js`).
 
 ## Cómo agregar o editar preguntas
 

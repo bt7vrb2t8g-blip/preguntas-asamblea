@@ -83,6 +83,7 @@
     reservas: ["reserva", "capitalizado"], quiebra: ["agota", "reserva", "deficit"], agotamiento: ["agota"], acaba: ["agota"], acaban: ["agota"],
     deuda: ["deuda", "40 %", "no pag"], mora: ["mora"], empleadores: ["patronal", "empleador"], empresas: ["patronal", "empleador", "privado"],
     trabajadores: ["trabajador", "afiliado", "personal"], afiliados: ["afiliado"], campesino: ["campesino", "ssc"],
+    salud: ["salud"], valuacion: ["valuacion", "2024"], desempleo: ["desempleo"], riesgos: ["riesgos del trabajo", "rtr"], cesantia: ["cesantia"],
     actuario: ["actuari"], ley: ["ley", "legal", "codigo"], constitucion: ["constitu"], alternativas: ["alternativ", "opcion", "medida"]
   };
   function terminosDe(texto) {
@@ -195,6 +196,9 @@
   var ESTILO_TEMA = {
     "Diagnóstico del fondo":              { c: "#b4432f", i: "M3 3v18h18M7 15l4-4 3 3 5-6" },
     "La reforma de los décimos":          { c: "#0b6fbf", i: "M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" },
+    "Valuación IVM 2024":                 { c: "#1d4f91", i: "M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6" },
+    "Seguro de Salud":                    { c: "#c2185b", i: "M12 21s-7-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z" },
+    "Otros seguros del IESS":             { c: "#5d7a1f", i: "M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z" },
     "Impacto en trabajadores":            { c: "#7a4fc9", i: "M16 21v-2a4 4 0 0 0-8 0v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8" },
     "Impacto en empleadores y Estado":    { c: "#0f8a6a", i: "M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6" },
     "Pensiones y metodología de cálculo": { c: "#c27a00", i: "M4 4h16v16H4zM8 8h8M8 12h8M8 16h5" },
@@ -321,7 +325,7 @@
   selEstudio.addEventListener("change", function (e) { estado.estudio = e.target.value; render(); });
   $("#f-criticas").addEventListener("change", function (e) { estado.criticas = e.target.checked; render(); });
 
-  var SUGERIDOS = ["Décimos", "Pensiones", "Deuda del Estado", "Reservas", "PGE", "Trabajadores", "Mora patronal", "Alternativas", "Causas del déficit", "Seguro Campesino"];
+  var SUGERIDOS = ["Décimos", "Valuación 2024", "Seguro de Salud", "Pensiones", "Deuda del Estado", "Reservas", "PGE", "Trabajadores", "Mora patronal", "Alternativas", "Causas del déficit", "Seguro Campesino", "Desempleo", "Riesgos del Trabajo"];
   (function () {
     var cont = $("#sugerencias");
     cont.appendChild(el("span", { class: "lbl" }, "Temas frecuentes:"));
@@ -354,8 +358,8 @@
   function kpiCard(c) {
     return el("div", { class: "kpi" },
       "<div class='lbl'>" + esc(c.etiqueta) + "</div>" +
-      "<div class='row'><span class='k'>Sin reforma</span><span>" + esc(c.base) + "</span></div>" +
-      "<div class='row ref'><span class='k'>Con reforma</span><span>" + esc(c.reforma) + "</span></div>" +
+      "<div class='row'><span class='k'>" + esc(c.kb || "Sin reforma") + "</span><span>" + esc(c.base) + "</span></div>" +
+      "<div class='row ref'><span class='k'>" + esc(c.kr || "Con reforma") + "</span><span>" + esc(c.reforma) + "</span></div>" +
       "<div class='nota'>" + esc(c.nota) + "</div>");
   }
   function pintarKpis() {
