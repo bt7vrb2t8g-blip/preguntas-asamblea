@@ -36,4 +36,4 @@ Abrir `index.html` en el navegador. Funciona sin conexión.
 
 ## Publicación
 
-Se publica con GitHub Pages desde la rama `main`, carpeta raíz.
+Se publica con GitHub Pages desde la rama `main`, carpeta raíz: https://bt7vrb2t8g-blip.github.io/preguntas-asamblea/
