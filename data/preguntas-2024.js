@@ -79,7 +79,7 @@ window.PREGUNTAS = (window.PREGUNTAS || []).concat([
     tema: "Valuación IVM 2024",
     estudios: ["IVM"],
     pregunta: "¿Cuánto pesan las pensiones en la economía del país y cuánto pesarán?",
-    corta: "Entre 2012 y 2024 las pensiones del IVM costaron en promedio el 1,36 % del PIB, más que Defensa (1,32 %). Sin cambios, llegarían al 8,78 % del PIB en 2064, por encima de lo asignado en la proforma 2024 a Educación (4,97 %) y a Salud (3,48 %).",
+    corta: "Entre 2012 y 2024 las pensiones del IVM costaron en promedio el 1,36 % del PIB, más que Defensa (1,32 %). Sin cambios, llegarían al 8,78 % del PIB en 2064, por encima de lo que se destina a Educación (4,97 % del PIB) y a Salud (3,78 % del PIB).",
     detalle: "<p>El patrimonio del fondo cubría en 2024 apenas 1,74 dólares por cada dólar de pensiones pagadas en el año.</p><p>Las pensiones de vejez son el 85,93 % del gasto en prestaciones y crecen cerca de 11 % al año.</p>",
     cifras: ["Pensiones 2012–2024: 1,36 % del PIB", "Pensiones 2064: 8,78 % del PIB", "Cobertura del patrimonio: 1,74 USD por USD de pensiones"],
     fuente: "Valuación actuarial IVM, corte 31-12-2024, contexto fiscal"
