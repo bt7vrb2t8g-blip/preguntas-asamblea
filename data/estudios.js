@@ -53,8 +53,8 @@ window.CIFRAS = [
   { etiqueta: "Agotamiento de reservas IVM", base: "2030", reforma: "2032", nota: "Primer año con balance capitalizado negativo" },
   { etiqueta: "Déficit actuarial (VP 31-12-2025)", base: "USD 177.786,98 M", reforma: "USD 160.240,80 M", nota: "Reducción de USD 17.546,18 M (−9,87 %)" },
   { etiqueta: "Índice de cobertura actuarial", base: "50,47 %", reforma: "55,44 %", nota: "+4,97 puntos porcentuales" },
-  { etiqueta: "Balance actuarial IVM 2025–2064 (valuación 2024)", kb: "Escenario base", kr: "Reforma integral", base: "−USD 168.543,90 M", reforma: "+USD 12.399,40 M", nota: "Reservas hasta 2028 sin reforma; hasta 2064 con las 21 medidas" },
-  { etiqueta: "Prima de equilibrio IVM (valuación 2024)", kb: "Escenario base", kr: "Reforma integral", base: "32,83 %", reforma: "24,31 % tripartita", nota: "Hoy aportan 11,06 % los afiliados en relación de dependencia" },
-  { etiqueta: "Balance del Seguro de Salud a 2034 (valuación 2024)", kb: "Escenario base", kr: "Reforma integral", base: "−USD 8.428,23 M", reforma: "+USD 292,24 M", nota: "Prima de equilibrio sin reforma: 7,56 %" },
+  { grupo: "2024", etiqueta: "Balance actuarial IVM 2025–2064 (valuación 2024)", kb: "Escenario base", kr: "Reforma integral", base: "−USD 168.543,90 M", reforma: "+USD 12.399,40 M", nota: "Reservas hasta 2028 sin reforma; hasta 2064 con las 21 medidas" },
+  { grupo: "2024", etiqueta: "Prima de equilibrio IVM (valuación 2024)", kb: "Escenario base", kr: "Reforma integral", base: "32,83 %", reforma: "24,31 % tripartita", nota: "Hoy aportan 11,06 % los afiliados en relación de dependencia" },
+  { grupo: "2024", etiqueta: "Balance del Seguro de Salud a 2034 (valuación 2024)", kb: "Escenario base", kr: "Reforma integral", base: "−USD 8.428,23 M", reforma: "+USD 292,24 M", nota: "Prima de equilibrio sin reforma: 7,56 %" },
   { etiqueta: "Costo patronal adicional para el PGE (2027)", base: "—", reforma: "USD 87,20 M", nota: "61,80 M por el décimo tercero y 25,40 M por el décimo cuarto" }
 ];

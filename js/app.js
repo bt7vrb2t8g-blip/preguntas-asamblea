@@ -363,8 +363,7 @@
       "<div class='nota'>" + esc(c.nota) + "</div>");
   }
   function pintarKpis() {
-    var cont = $("#kpis");
-    CIFRAS.forEach(function (c) { cont.appendChild(kpiCard(c)); });
+    CIFRAS.forEach(function (c) { $(c.grupo === "2024" ? "#kpis-2024" : "#kpis").appendChild(kpiCard(c)); });
   }
 
   function fmt(n) {

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Preguntas y respuestas: reforma del IVM ante la Asamblea Nacional</title>
   <meta name="description" content="Banco de preguntas y respuestas sustentadas en los estudios actuariales del IESS para la defensa ante la Asamblea Nacional.">
-  <link rel="stylesheet" href="css/styles.css?v=20261218c">
+  <link rel="stylesheet" href="css/styles.css?v=20261218d">
 </head>
 <body>
   <header class="top">
@@ -19,7 +19,7 @@
       </div>
       <nav class="tabs" role="tablist">
         <button class="tab active" data-view="preguntas" role="tab">Preguntas</button>
-        <button class="tab" data-view="cifras" role="tab">Cifras clave</button>
+        <button class="tab" data-view="cifras" role="tab">Tablero de cifras</button>
         <button class="tab" data-view="ensayo" role="tab">Modo ensayo</button>
         <button class="tab" data-view="estudios" role="tab">Fuentes</button>
       </nav>
@@ -43,21 +43,102 @@
       <div id="list"></div>
     </section>
 
-    <!-- CIFRAS -->
+    <!-- TABLERO -->
     <section id="view-cifras" class="view">
-      <h2>Cifras clave: escenario base frente a reforma</h2>
-      <div id="kpis" class="kpis"></div>
-      <div class="card chart-card">
-        <h3>Reservas del fondo IVM (balance capitalizado)</h3>
-        <p class="muted">Millones de USD al 31 de diciembre de cada año. Debajo de cero, las reservas se agotaron: en 2030 sin reforma y en 2032 con reforma.</p>
-        <div id="chart-cap" class="chart"></div>
+      <div class="tablero-head">
+        <h2>Tablero de cifras</h2>
+        <p class="muted">Todas las cifras de los estudios, ordenadas de lo general a lo particular. Pase el cursor sobre un punto o barra para ver su valor exacto; cada gráfico tiene su tabla de valores.</p>
       </div>
-      <div class="card chart-card">
-        <h3>Déficit anual (balance corriente)</h3>
-        <p class="muted">Millones de USD. La reforma reduce el faltante anual desde 2027, pero no lo elimina.</p>
-        <div id="chart-cor" class="chart"></div>
-      </div>
-      <p class="muted small">Fuente: Informe Actuarial IESS-DAIE-2026-INF-35, tablas 3.2 y 3.4.</p>
+      <nav class="indice" aria-label="Secciones del tablero">
+        <a href="#sec-resumen"><b>1</b> Resumen</a>
+        <a href="#sec-reservas"><b>2</b> Reservas y déficit del IVM</a>
+        <a href="#sec-balances"><b>3</b> Balances por año</a>
+        <a href="#sec-decimas"><b>4</b> Décimas pensiones y aporte 20,60 %</a>
+        <a href="#sec-2024"><b>5</b> Valuaciones 2024</a>
+      </nav>
+
+      <section id="sec-resumen" class="bloque">
+        <h3 class="bloque-t"><b>1</b> Resumen: la reforma de los décimos en cuatro cifras</h3>
+        <div id="kpis" class="kpis"></div>
+      </section>
+
+      <section id="sec-reservas" class="bloque">
+        <h3 class="bloque-t"><b>2</b> Reservas y déficit del Fondo IVM</h3>
+        <div class="grid-2">
+          <div class="card chart-card">
+            <h4>Reservas del fondo (balance capitalizado)</h4>
+            <p class="muted">Millones de USD al 31 de diciembre. Debajo de cero las reservas se agotaron: en 2030 sin reforma y en 2032 con reforma.</p>
+            <div id="chart-cap" class="chart"></div>
+          </div>
+          <div class="card chart-card">
+            <h4>Déficit anual (balance corriente)</h4>
+            <p class="muted">Millones de USD. La reforma reduce el faltante anual desde 2027, pero no lo elimina.</p>
+            <div id="chart-cor" class="chart"></div>
+          </div>
+        </div>
+        <p class="muted small">Fuente: Informe Actuarial IESS-DAIE-2026-INF-35, tablas 3.2 y 3.4.</p>
+      </section>
+
+      <section id="sec-balances" class="bloque">
+        <h3 class="bloque-t"><b>3</b> Balances por año del Fondo IVM (2026–2064)</h3>
+        <div class="card chart-card">
+          <div class="graf-head">
+            <h4>Ingresos frente a egresos: la brecha crece cada año</h4>
+            <div class="selectores">
+              <div class="seg" id="sel-esc" role="group" aria-label="Escenario"><button type="button" class="on" data-esc="base" aria-pressed="true">Sin reforma</button><button type="button" data-esc="reforma" aria-pressed="false">Con reforma</button></div>
+              <div class="seg" id="sel-bal" role="group" aria-label="Período"><button type="button" class="on" data-desde="2026" data-hasta="2064" aria-pressed="true">2026–2064</button><button type="button" data-desde="2026" data-hasta="2040" aria-pressed="false">2026–2040</button></div>
+            </div>
+          </div>
+          <div id="g-ivm-brecha" class="chart"></div>
+          <details class="tabla-datos" open><summary>Tabla completa de balances por año (millones de USD)</summary><div id="t-balances"></div></details>
+        </div>
+        <p class="muted small">Fuente: Informe Actuarial IESS-DAIE-2026-INF-35, tabla 3.2 (escenario base) y tabla 3.4 (escenario de reforma).</p>
+      </section>
+
+      <section id="sec-decimas" class="bloque">
+        <h3 class="bloque-t"><b>4</b> Décimas pensiones: cobertura con el aporte de 20,60 % sobre los décimos</h3>
+        <div class="seg" id="sel-decimas" role="group" aria-label="Período"><button type="button" class="on" data-desde="2022" data-hasta="2031" aria-pressed="true">2022–2031</button><button type="button" data-desde="2012" data-hasta="2036" aria-pressed="false">2012–2036 (serie completa)</button></div>
+        <div class="grid-2">
+          <div class="card chart-card">
+            <h4>Evolución del ingreso y del gasto</h4>
+            <p class="muted">Millones de USD. El área sombreada es lo que los aportes no cubren.</p>
+            <div id="g-ingreso-gasto" class="chart"></div>
+          </div>
+          <div class="card chart-card">
+            <h4>Insuficiencia anual de financiamiento</h4>
+            <p class="muted">Diferencia entre ingresos y gastos, en millones de USD.</p>
+            <div id="g-insuficiencia" class="chart"></div>
+          </div>
+          <div class="card chart-card">
+            <h4>Cobertura del gasto</h4>
+            <p class="muted">Qué parte del gasto cubre cada aporte. Arriba, el gasto anual.</p>
+            <div id="g-cobertura" class="chart"></div>
+          </div>
+          <div class="card chart-card">
+            <h4>Crecimiento relativo del ingreso y del gasto</h4>
+            <p class="muted">Índice con base en 2027 = 100.</p>
+            <div id="g-crecimiento" class="chart"></div>
+          </div>
+        </div>
+        <p class="muted small">Fuente: hoja de cálculo DAIE «Cálculos» (hojas PRESENTACIÓN y Gráfica). 2012–2018: aporte de jubilados 2,76 %; desde 2019: aporte 0,50 % (C.D. 609); desde 2027: más el 20,60 % sobre los décimos.</p>
+      </section>
+
+      <section id="sec-2024" class="bloque">
+        <h3 class="bloque-t"><b>5</b> Valuaciones actuariales 2024: situación de cada seguro</h3>
+        <div id="kpis-2024" class="kpis"></div>
+        <div class="card">
+          <div class="tabla-scroll"><table class="tabla-bal tabla-seguros">
+            <tr><th>Seguro</th><th>Horizonte</th><th>Sin reforma (escenario base o legal)</th><th>Con reforma integral</th><th>Situación</th></tr>
+            <tr><td><b>IVM</b> (pensiones)</td><td>2025–2064</td><td class="neg">−USD 168.543,90 M · reservas hasta 2028</td><td>+USD 12.399,40 M</td><td><span class="sem rojo">Crítica</span></td></tr>
+            <tr><td><b>Salud</b></td><td>a 2034</td><td class="neg">−USD 8.428,23 M · reserva real USD 286 M</td><td>+USD 292,24 M</td><td><span class="sem rojo">Crítica</span></td></tr>
+            <tr><td><b>Seguro Social Campesino</b></td><td>2024–2044</td><td class="neg">−USD 1.744,78 M · reservas hasta 2031</td><td>+USD 873,25 M</td><td><span class="sem ambar">Deficitaria</span></td></tr>
+            <tr><td><b>Cesantía</b></td><td>2025–2064</td><td>+USD 5.643,13 M (legal)</td><td>+USD 12.902,80 M</td><td><span class="sem verde">Superávit</span></td></tr>
+            <tr><td><b>Desempleo</b></td><td>2025–2064</td><td>+USD 4.232,37 M (legal) · prima suficiente 0,161 %</td><td>+USD 2.008,95 M</td><td><span class="sem verde">Superávit</span></td></tr>
+            <tr><td><b>Riesgos del Trabajo</b></td><td>2025–2064</td><td>+USD 3.394,80 M (base) · prima suficiente 0,22 %</td><td>+USD 2.682,05 M</td><td><span class="sem verde">Superávit</span></td></tr>
+          </table></div>
+        </div>
+        <p class="muted small">Fuente: valuaciones actuariales con corte al 31-12-2024, resúmenes ejecutivos. Desempleo y Riesgos del Trabajo tienen excedentes que la reforma propone trasladar al IVM.</p>
+      </section>
     </section>
 
     <!-- ENSAYO -->
@@ -83,10 +164,12 @@
     <p>Herramienta de preparación interna. Verifique cada cifra con el documento fuente antes de citarla.</p>
   </footer>
 
-  <script src="data/estudios.js?v=20261218c"></script>
-  <script src="data/series.js?v=20261218c"></script>
-  <script src="data/preguntas.js?v=20261218c"></script>
-  <script src="data/preguntas-2024.js?v=20261218c"></script>
-  <script src="js/app.js?v=20261218c"></script>
+  <script src="data/estudios.js?v=20261218d"></script>
+  <script src="data/series.js?v=20261218d"></script>
+  <script src="data/preguntas.js?v=20261218d"></script>
+  <script src="data/preguntas-2024.js?v=20261218d"></script>
+  <script src="data/decimas.js?v=20261218d"></script>
+  <script src="js/app.js?v=20261218d"></script>
+  <script src="js/graficos.js?v=20261218d"></script>
 </body>
 </html>

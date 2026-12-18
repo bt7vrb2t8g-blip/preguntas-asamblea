@@ -8,7 +8,8 @@ Aplicación web estática (sin servidor ni compilación) con las posibles pregun
 - **Preguntas**: búsqueda sin tildes, filtros por tema y fuente, marca de preguntas difíciles, respuesta corta de 30 segundos, detalle con tablas, cifras clave y fuente exacta. Botones para copiar la respuesta o el enlace directo (`#id`).
 - **Cifras clave**: comparación de escenario base y reforma, con gráficos de reservas y déficit anual.
 - **Modo ensayo**: preguntas al azar para practicar en voz alta antes de ver la respuesta.
-- **Fuentes**: estudios cargados y pendientes.
+- **Tablero de cifras**: índice con 5 secciones (resumen, reservas y déficit, balances por año 2026–2064 con tabla completa, financiamiento de las décimas pensiones con el aporte de 20,60 % y situación de cada seguro según las valuaciones 2024). Los gráficos muestran sus valores y la brecha entre ingresos y gastos.
+- **Fuentes**: estudios cargados.
 - **Imprimir**: genera un documento con todas las preguntas visibles abiertas.
 
 ## Fuentes cargadas
