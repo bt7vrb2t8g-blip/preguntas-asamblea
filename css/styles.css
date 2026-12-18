@@ -115,6 +115,13 @@ mark { background: #ffe58a; padding: 0 1px; border-radius: 2px; }
 .legend .b { color: var(--base); }
 .legend .r { color: var(--reforma); }
 
+.tabla-datos { margin-top: 12px; }
+.tabla-datos summary { cursor: pointer; color: var(--brand); font-weight: 600; font-size: .9rem; }
+.tabla-datos table { border-collapse: collapse; width: 100%; margin-top: 8px; font-size: .88rem; font-variant-numeric: tabular-nums; }
+.tabla-datos th, .tabla-datos td { border-bottom: 1px solid var(--line); padding: 5px 8px; text-align: right; }
+.tabla-datos th:first-child, .tabla-datos td:first-child { text-align: left; }
+.tabla-datos th { background: #f2f4f7; }
+
 /* Ensayo */
 .flash { min-height: 220px; }
 .flash .q { font-size: 1.25rem; font-weight: 650; margin: 4px 0 16px; }

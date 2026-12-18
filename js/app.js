@@ -217,7 +217,7 @@
     var b = idx.map(function (i) { return SERIES.base[clave][i]; });
     var r = idx.map(function (i) { return SERIES.reforma[clave][i]; });
     var xs = idx.map(function (i) { return anios[i]; });
-    var W = 860, H = 320, m = { l: 70, r: 20, t: 16, b: 34 };
+    var W = 860, H = 380, m = { l: 84, r: 30, t: 26, b: 34 };
     var vals = b.concat(r, [0]);
     var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
     var pad = (max - min) * 0.06; min -= pad; max += pad;
@@ -234,6 +234,15 @@
       if (xs.length > 12 && (xs.length - 1 - k) % 2) return;
       s += "<text x='" + X(k) + "' y='" + (H - 10) + "' text-anchor='middle' font-size='12' fill='#5b6675'>" + a + "</text>";
     });
+    function etiquetas(serie, color, arriba) {
+      var out = "";
+      serie.forEach(function (v, k) {
+        if (!arriba && Math.abs(v - r[k]) < 0.005) return; // valor igual en ambos escenarios: una sola etiqueta
+        var y = Y(v) + (arriba ? -9 : 17);
+        out += "<text x='" + X(k).toFixed(1) + "' y='" + y.toFixed(1) + "' text-anchor='middle' font-size='11' font-weight='600' fill='" + color + "' paint-order='stroke' stroke='#fff' stroke-width='3'>" + fmt(v) + "</text>";
+      });
+      return out;
+    }
     function linea(serie, color) {
       var d = serie.map(function (v, k) { return (k ? "L" : "M") + X(k).toFixed(1) + "," + Y(v).toFixed(1); }).join(" ");
       var out = "<path d='" + d + "' fill='none' stroke='" + color + "' stroke-width='2.5'/>";
@@ -242,8 +251,15 @@
       });
       return out;
     }
-    s += linea(b, "#b4432f") + linea(r, "#0b6fbf") + "</svg>";
+    s += linea(b, "#b4432f") + linea(r, "#0b6fbf");
+    s += etiquetas(b, "#b4432f", false) + etiquetas(r, "#0b6fbf", true) + "</svg>";
     s += "<div class='legend'><span class='b'>Sin reforma</span><span class='r'>Con reforma</span></div>";
+    var dec = function (v) { return v.toLocaleString("es-EC", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    s += "<details class='tabla-datos'><summary>Ver tabla de valores</summary><table><tr><th>Año</th><th>Sin reforma</th><th>Con reforma</th><th>Diferencia</th></tr>";
+    xs.forEach(function (a, k) {
+      s += "<tr><td>" + a + "</td><td>" + dec(b[k]) + "</td><td>" + dec(r[k]) + "</td><td>" + dec(r[k] - b[k]) + "</td></tr>";
+    });
+    s += "</table></details>";
     contenedor.innerHTML = s;
   }
 
