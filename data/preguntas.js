@@ -39,7 +39,7 @@ window.PREGUNTAS = [
     pregunta: "¿Qué significa el «déficit actuarial» de USD 177 mil millones? ¿Es una deuda que hay que pagar hoy?",
     corta: "No es una deuda de hoy. Es la diferencia, a valor presente, entre todo lo que el fondo deberá pagar en pensiones durante el horizonte de proyección y todo lo que espera recibir. Mide el tamaño del desequilibrio estructural.",
     detalle: "<p>El <b>pasivo actuarial</b> (USD 358.941,44 M) es el valor presente de las pensiones de vejez, invalidez, discapacidad, montepío, auxilio de funerales y gastos administrativos proyectados. El <b>activo actuarial</b> (USD 181.154,46 M) suma la reserva inicial, los aportes futuros de afiliados, la contribución estatal y otros ingresos.</p><p>La diferencia, −USD 177.786,98 M, indica cuánto faltaría para financiar las obligaciones bajo las reglas actuales. Se calcula con una tasa actuarial del 6,25 % y a valor presente al 31-12-2025.</p>",
-    cifras: ["Pasivo: USD 358.941,44 M", "Activo: USD 181.154,46 M", "Pensiones de vejez: USD 285.336,44 M (79,5 % del pasivo)"],
+    cifras: ["Pasivo: USD 358.941,44 M", "Activo: USD 181.154,46 M", "Pensiones de vejez: USD 285.336,44 M"],
     fuente: "Informe IESS-DAIE-2026-INF-35, tabla 3.1 (pág. 12)"
   },
   {
@@ -119,9 +119,9 @@ window.PREGUNTAS = [
     tema: "La reforma de los décimos",
     estudios: ["REF2026"],
     pregunta: "¿Cuánto dinero adicional recibe el IVM con la reforma?",
-    corta: "En 2027, los aportes de los afiliados al IVM suben de USD 3.820,65 millones a USD 4.623,40 millones: unos USD 803 millones más en el primer año, y cerca de USD 933 millones más en 2030.",
-    detalle: "<p>A valor presente, los aportes de afiliados durante todo el horizonte pasan de USD 85.988,74 M a USD 103.355,29 M (+USD 17.366,55 M, un 20 % más).</p><p>Es una fuente de ingresos <b>recurrente</b>, no un ingreso extraordinario de un solo año.</p>",
-    cifras: ["2027: +USD 802,75 M", "2030: +USD 932,62 M", "VP total: +USD 17.366,55 M"],
+    corta: "En 2027, los aportes de los afiliados al IVM suben de USD 3.820,65 millones a USD 4.623,40 millones: es decir, USD 802,75 millones más en el primer año, y USD 932,62 millones más en 2030.",
+    detalle: "<p>A valor presente, los aportes de afiliados durante todo el horizonte pasan de USD 85.988,74 M a USD 103.355,29 M.</p><p>Es una fuente de ingresos <b>recurrente</b>, no un ingreso extraordinario de un solo año.</p>",
+    cifras: ["2027: +USD 802,75 M", "2030: +USD 932,62 M", "VP aportes con reforma: USD 103.355,29 M"],
     fuente: "Informe IESS-DAIE-2026-INF-35, tablas 3.1–3.4 (págs. 12–16)"
   },
   {
@@ -160,7 +160,7 @@ window.PREGUNTAS = [
     estudios: ["RESP-AN"],
     pregunta: "¿Qué relación tiene la reforma con la décima tercera y décima cuarta pensión de los jubilados?",
     corta: "El IVM paga a los jubilados una décima tercera y una décima cuarta pensión, pero hoy solo el 0,5 % de aporte (C.D. 609) las financia y en 2025 apenas cubrió el 17,6 % de su costo. Con la reforma, los aportes sobre los décimos de los activos y el 0,5 % cubrirían el 95,1 % del costo de las décimas pensiones en 2027.",
-    detalle: "<p>Gasto en décimas pensiones: USD 810,52 M en 2025 y USD 929,59 M en 2026. El ingreso específico (0,5 %) fue de USD 142,53 M y USD 146,91 M: cobertura del 17,6 % y 15,8 %.</p><p>Proyección con la reforma:</p><table><tr><th>Año</th><th>Ingreso 0,5 %</th><th>Ingreso 20,60 % décimos</th><th>Gasto décimas pensiones</th><th>Cobertura</th></tr><tr><td>2027</td><td>172,72</td><td>802,75</td><td>1.025,86</td><td>95,1 %</td></tr><tr><td>2028</td><td>182,10</td><td>845,76</td><td>1.129,29</td><td>91,0 %</td></tr><tr><td>2029</td><td>191,50</td><td>888,95</td><td>1.239,41</td><td>87,2 %</td></tr><tr><td>2030</td><td>200,99</td><td>932,62</td><td>1.356,33</td><td>83,6 %</td></tr><tr><td>2031</td><td>210,59</td><td>976,77</td><td>1.480,33</td><td>80,2 %</td></tr></table><p>Valores en millones de USD. Es un argumento de equidad: los décimos que recibe el jubilado se financian con aportes sobre los décimos que recibe el trabajador activo.</p>",
+    detalle: "<p>Gasto en décimas pensiones: USD 810,52 M en 2025 y USD 929,59 M en 2026. El ingreso específico (0,5 %) fue de USD 142,53 M y USD 146,91 M: cobertura del 17,6 % y 15,8 %. Ojo: no es la misma medida que el 6,87 % del estudio actuarial IVM 2024. El 17,6 % (hoja de cálculo de la DAIE) compara el 0,5 % solo con el gasto en décimas pensiones de 2025; el 6,87 % compara el 0,5 % con el gasto en décimas pensiones más auxilio de funerales en el largo plazo.</p><p>Proyección con la reforma:</p><table><tr><th>Año</th><th>Ingreso 0,5 %</th><th>Ingreso 20,60 % décimos</th><th>Gasto décimas pensiones</th><th>Cobertura</th></tr><tr><td>2027</td><td>172,72</td><td>802,75</td><td>1.025,86</td><td>95,1 %</td></tr><tr><td>2028</td><td>182,10</td><td>845,76</td><td>1.129,29</td><td>91,0 %</td></tr><tr><td>2029</td><td>191,50</td><td>888,95</td><td>1.239,41</td><td>87,2 %</td></tr><tr><td>2030</td><td>200,99</td><td>932,62</td><td>1.356,33</td><td>83,6 %</td></tr><tr><td>2031</td><td>210,59</td><td>976,77</td><td>1.480,33</td><td>80,2 %</td></tr></table><p>Valores en millones de USD. Es un argumento de equidad: los décimos que recibe el jubilado se financian con aportes sobre los décimos que recibe el trabajador activo.</p>",
     cifras: ["Cobertura 2025: 17,6 %", "Cobertura 2027 con reforma: 95,1 %"],
     fuente: "Hoja de cálculo «Cálculos», hojas HISTÓRICO y PRESENTACIÓN"
   },
@@ -569,9 +569,9 @@ window.PREGUNTAS = [
     tema: "Impacto en trabajadores",
     estudios: ["OFICIOS"],
     pregunta: "¿Cuántos afiliados hay por rango de sueldo y cuánto aporta cada grupo?",
-    corta: "En 2025, cerca de 2,5 millones de afiliados en relación de dependencia (76,6 %) ganan hasta 2 SBU. Los que ganan más de 5 SBU son el 3,7 %, pero en 2027 aportarían USD 156,70 M, el 19,5 % de lo recaudado.",
+    corta: "La mayoría de afiliados gana poco: hasta 1 SBU hay 73.969 afiliados públicos y 923.941 privados. En el otro extremo, más de 5 SBU hay 42.548 públicos y 76.182 privados, que en 2027 aportarían USD 46,19 M y USD 110,51 M.",
     detalle: "<table><tr><th>Rango</th><th>Afiliados públicos</th><th>Afiliados privados</th><th>Aporte 2027 público</th><th>Aporte 2027 privado</th></tr><tr><td>Hasta 1 SBU</td><td>73.969</td><td>923.941</td><td>11,02</td><td>92,07</td></tr><tr><td>1 a 1,5 SBU</td><td>116.949</td><td>922.142</td><td>19,35</td><td>150,82</td></tr><tr><td>1,5 a 2 SBU</td><td>159.826</td><td>293.667</td><td>33,46</td><td>72,01</td></tr><tr><td>2 a 3 SBU</td><td>217.612</td><td>204.233</td><td>74,57</td><td>69,60</td></tr><tr><td>3 a 5 SBU</td><td>100.836</td><td>119.357</td><td>55,69</td><td>67,46</td></tr><tr><td>Más de 5 SBU</td><td>42.548</td><td>76.182</td><td>46,19</td><td>110,51</td></tr></table><p>Aportes en millones de USD (personal más patronal). Según la Procuraduría, la valoración del efecto sobre el ingreso disponible de los trabajadores y los costos de los empleadores corresponde a la Asamblea.</p>",
-    cifras: ["Afiliados en relación de dependencia 2025: 3.251.262", "Más de 5 SBU: 118.730 afiliados"],
+    cifras: ["Hasta 1 SBU: 73.969 públicos y 923.941 privados", "Más de 5 SBU: 42.548 públicos y 76.182 privados"],
     fuente: "Respuesta a memorando IESS-DG-2026-2950-M, numeral 4, tablas 4, 5 y 6"
   },
   {
@@ -579,7 +579,7 @@ window.PREGUNTAS = [
     tema: "Pensiones y metodología de cálculo",
     estudios: ["OFICIOS"],
     pregunta: "¿Cuánto cuestan la décima tercera y la décima cuarta pensión y a cuántas personas se pagan?",
-    corta: "En 2025, el Seguro General Obligatorio pagó USD 467,80 M de décima tercera y USD 342,72 M de décima cuarta pensión, a 808.140 beneficiarios. En 2026 se proyectan USD 876,50 M para 855.004 beneficiarios.",
+    corta: "En 2025, el Seguro General Obligatorio pagó USD 467,80 M de décima tercera y USD 342,72 M de décima cuarta pensión, a 808.140 beneficiarios. En 2026 se proyectan USD 504,97 M de décima tercera y USD 371,53 M de décima cuarta para 855.004 beneficiarios.",
     detalle: "<table><tr><th>Régimen</th><th>Año</th><th>13.ª pensión</th><th>14.ª pensión</th><th>Beneficiarios</th></tr><tr><td>SGO</td><td>2024</td><td>433,37</td><td>316,15</td><td>763.844</td></tr><tr><td>SGO</td><td>2025</td><td>467,80</td><td>342,72</td><td>808.140</td></tr><tr><td>SGO</td><td>2026*</td><td>504,97</td><td>371,53</td><td>855.004</td></tr><tr><td>Riesgos del Trabajo</td><td>2025</td><td>3,90</td><td>3,95</td><td>13.585</td></tr></table><p>Millones de USD. *Proyectado. En el Seguro Social Campesino no aplica. Antes, los jubilados aportaban un 2,76 % para financiar estas pensiones; ese aporte se eliminó y se reemplazó por un 0,5 % (C.D. 609).</p>",
     cifras: ["2025: USD 810,52 M", "Beneficiarios 2025: 808.140"],
     fuente: "Respuesta a memorando IESS-DG-2026-2950-M, numeral 7, tablas 10 y 11; hoja «Cálculos», HISTÓRICO"

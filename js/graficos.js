@@ -52,7 +52,7 @@
   }
   function puntos(ys, X, Y, color, xs, nombre) {
     return ys.map(function (v, k) {
-      return "<circle cx='" + X(k).toFixed(1) + "' cy='" + Y(v).toFixed(1) + "' r='" + (ys.length > 16 ? 3 : 4.5) + "' fill='" + color + "'><title>" + xs[k] + " · " + nombre + ": " + num(v, 1) + "</title></circle>";
+      return "<circle cx='" + X(k).toFixed(1) + "' cy='" + Y(v).toFixed(1) + "' r='" + (ys.length > 16 ? 3 : 4.5) + "' fill='" + color + "'>" + (nombre ? "<title>" + xs[k] + " · " + nombre + ": " + num(v, 1) + "</title>" : "") + "</circle>";
     }).join("");
   }
   function leyenda(items) {
@@ -133,20 +133,22 @@
     });
     s += "<path d='" + ruta(xs, gasto, f.X, f.Y) + "' fill='none' stroke='" + NARANJA + "' stroke-width='3'/>";
     s += "<path d='" + ruta(xs, ing, f.X, f.Y) + "' fill='none' stroke='" + AZUL + "' stroke-width='3'/>";
-    s += puntos(gasto, f.X, f.Y, NARANJA, xs, o.nGasto) + puntos(ing, f.X, f.Y, AZUL, xs, o.nIng);
+    s += puntos(gasto, f.X, f.Y, NARANJA, xs, o.sinValores ? null : o.nGasto) + puntos(ing, f.X, f.Y, AZUL, xs, o.sinValores ? null : o.nIng);
     xs.forEach(function (a, k) {
-      if ((f.n - 1 - k) % f.cada) return;
+      if (o.sinValores || (f.n - 1 - k) % f.cada) return;
       s += txt(f.X(k), f.Y(gasto[k]) - 11, o.fmt(gasto[k]), { fw: 700, c: NARANJA, halo: true });
       s += txt(f.X(k), f.Y(ing[k]) + 20, o.fmt(ing[k]), { fw: 700, c: AZUL, halo: true });
     });
     // fila de brecha
+    if (!o.sinBrecha) {
     var yb = H - f.m.b + 48;
     s += "<rect x='" + (f.m.l) + "' y='" + (yb - 18) + "' width='" + (f.W - f.m.l - f.m.r) + "' height='30' rx='6' fill='#fbeeea'/>";
     s += txt(f.m.l - 8, yb + 2, "Brecha", { a: "end", fw: 700, c: ROJO, fs: 12 });
     xs.forEach(function (a, k) {
       if ((f.n - 1 - k) % f.cada) return;
-      s += txt(f.X(k), yb + 2, o.fmtBrecha(ing[k] - gasto[k]), { fw: 700, c: ROJO, fs: f.n > 12 ? 11 : 12 });
+      s += txt(f.X(k), yb + 2, o.fmtBrecha(o.brecha ? o.brecha[k] : ing[k] - gasto[k]), { fw: 700, c: ROJO, fs: f.n > 12 ? 11 : 12 });
     });
+    }
     s += "</svg>";
     cont.innerHTML = s + leyenda([[o.nIng, AZUL, 1], [o.nGasto, NARANJA, 1], ["Brecha (gasto que no se cubre)", "rgba(217,119,6,.25)"]]) + (o.nota || "") + (o.tabla || "");
   }
@@ -173,7 +175,7 @@
     if (cs.brecha) graficoBrecha(cs.brecha, d.xs, d.ing, d.gasto, {
       inicioProy: D.inicioProyeccion, titulo: "Ingreso y gasto", nIng: "Ingreso", nGasto: "Gasto",
       fmt: function (v) { return num(v); }, fmtBrecha: function (v) { return num(v); },
-      nota: kp >= 0 ? "<p class='nota-graf'>Con el aporte de 20,60 % la brecha baja en 2027 a USD " + num(-d.brecha[kp], 1) + " millones, pero vuelve a crecer cada año: llega a USD " + num(-d.brecha[d.brecha.length - 1], 1) + " millones en " + d.xs[d.xs.length - 1] + " (" + num(d.brecha[d.brecha.length - 1] / d.brecha[kp], 1) + " veces más).</p>" : ""
+      nota: kp >= 0 ? "<p class='nota-graf'>Con el aporte de 20,60 % la brecha baja en 2027 a USD " + num(-d.brecha[kp], 1) + " millones, pero vuelve a crecer cada año: llega a USD " + num(-d.brecha[d.brecha.length - 1], 1) + " millones en " + d.xs[d.xs.length - 1] + ".</p>" : ""
     });
     if (cs.insuf) graficoBarras(cs.insuf, d.xs, d.brecha, { inicioProy: D.inicioProyeccion, titulo: "Insuficiencia anual de financiamiento",
       nota: "<p class='nota-graf'>Los valores negativos son el faltante de cada año: el gasto que los aportes no alcanzan a cubrir.</p>" });
@@ -182,7 +184,7 @@
     var nAn = xs.length - 1, ci = ii[nAn] / 100, cg = gi[nAn] / 100;
     if (cs.crec) graficoBrecha(cs.crec, xs, ii, gi, {
       min: 95, inicioProy: null, titulo: "Crecimiento relativo", nIng: "Índice de ingreso", nGasto: "Índice de gasto",
-      fmt: function (v) { return num(v, 1); }, fmtBrecha: function (v) { return v ? num(v, 1) + " pts" : "0"; },
+      fmt: function (v) { return num(v, 1); }, sinBrecha: true,
       nota: "<p class='nota-graf'>Índice " + xs[0] + " = 100. Crecimiento acumulado del ingreso: " + num((ci - 1) * 100, 2) + " %; del gasto: " + num((cg - 1) * 100, 2) + " %. Tasa anual compuesta del ingreso: " + num((Math.pow(ci, 1 / nAn) - 1) * 100, 2) + " %; del gasto: " + num((Math.pow(cg, 1 / nAn) - 1) * 100, 2) + " %. El gasto crece casi el doble de rápido que el ingreso, por eso la brecha se abre cada año.</p>"
     });
   }
@@ -195,10 +197,12 @@
     S.anios.forEach(function (a, i) { if (a >= desde && a <= hasta) { xs.push(a); idx.push(i); } });
     idx.forEach(function (i) { ing.push(x.aportes[i] + x.estatal[i] + x.excedente[i]); egr.push(x.beneficios[i] + x.admin[i]); });
     var miles = function (v) { return num(v / 1000, 1); };
+    var cor = idx.map(function (i) { return x.corriente[i]; });
     graficoBrecha(cont || document.getElementById("g-ivm-brecha"), xs, ing, egr, {
+      sinValores: true, brecha: cor,
       titulo: "Ingresos y egresos del IVM", nIng: "Ingresos (aportes + Estado + excedente adm.)", nGasto: "Egresos (pensiones + gasto adm.)",
       fmt: miles, fmtBrecha: miles, fmtEje: function (v) { return num(v / 1000); },
-      nota: "<p class='nota-graf'>Miles de millones de USD. La brecha es el balance corriente de cada año: pasa de USD " + num(-(ing[0] - egr[0]), 0) + " millones en " + xs[0] + " a USD " + num(-(ing[ing.length - 1] - egr[egr.length - 1]), 0) + " millones en " + xs[xs.length - 1] + ".</p>"
+      nota: "<p class='nota-graf'>Miles de millones de USD. La fila de brecha es el balance corriente de cada año, tal como aparece en las tablas 3.2 y 3.4 del informe: pasa de USD " + num(-cor[0], 2) + " millones en " + xs[0] + " a USD " + num(-cor[cor.length - 1], 2) + " millones en " + xs[xs.length - 1] + ". Los valores de cada componente están en la tabla.</p>"
     });
     if (cont) return;
     var cab = ["Año", "Aportes", "Aporte estatal", "Excedente gasto adm.", "Beneficios", "Gasto adm.", "Balance corriente", "Balance capitalizado"];
