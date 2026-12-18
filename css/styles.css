@@ -276,3 +276,7 @@ mark { background: #ffe58a; padding: 0 1px; border-radius: 2px; }
   .indice a { white-space: nowrap; }
 }
 @media print { .indice, .seg { display: none; } .grid-2 { grid-template-columns: 1fr; } }
+.btn-dl { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 6px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--brand); font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; }
+.btn-dl:hover { border-color: var(--brand); background: var(--brand-soft); }
+@media print { .btn-dl { display: none; } }
+.chart .btn-dl svg, .btn-dl svg { width: 15px !important; height: 15px !important; min-width: 0 !important; display: inline-block; flex: none; }

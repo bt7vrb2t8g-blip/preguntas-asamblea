@@ -241,3 +241,46 @@
     if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 })();
+
+// Descarga de tablas: agrega un botón a cada tabla de datos y genera un CSV que Excel en español abre bien
+// (separador «;», números con coma decimal y codificación UTF-8 con BOM).
+(function () {
+  function nombre(tabla) {
+    var h = null;
+    for (var n = tabla.parentElement; n && !h; n = n.parentElement) h = n.querySelector("h4, .bloque-t, h3, .q, summary");
+    var base = (h ? h.textContent : "tabla").replace(/^\d+\s*/, "").trim();
+    return base.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w]+/g, "_").replace(/^_|_$/g, "").slice(0, 60).toLowerCase() || "tabla";
+  }
+  function csv(tabla) {
+    return [].map.call(tabla.rows, function (tr) {
+      return [].map.call(tr.cells, function (td) {
+        var t = td.textContent.replace(/\s+/g, " ").trim().replace(/^−/, "-");
+        return /[;"\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+      }).join(";");
+    }).join("\r\n");
+  }
+  function descargar(tabla) {
+    var blob = new Blob(["\ufeff" + csv(tabla)], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = nombre(tabla) + ".csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+  function agregar() {
+    [].forEach.call(document.querySelectorAll(".tabla-datos table, #t-balances table, .tabla-seguros, .detalle table"), function (t) {
+      if (t.dataset.dl) return;
+      t.dataset.dl = "1";
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "btn-dl";
+      b.innerHTML = "<svg width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3v12M7 10l5 5 5-5M5 21h14'/></svg> Descargar tabla (Excel)";
+      b.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); descargar(t); });
+      var ancla = t.closest(".tabla-scroll") || t;
+      ancla.parentNode.insertBefore(b, ancla);
+    });
+  }
+  agregar();
+  var pend = null;
+  new MutationObserver(function () { if (!pend) pend = setTimeout(function () { pend = null; agregar(); }, 50); })
+    .observe(document.body, { childList: true, subtree: true });
+})();
