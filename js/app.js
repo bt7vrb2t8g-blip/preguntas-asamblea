@@ -191,33 +191,73 @@
     });
   }
 
+  // Color e ícono de cada tema.
+  var ESTILO_TEMA = {
+    "Diagnóstico del fondo":              { c: "#b4432f", i: "M3 3v18h18M7 15l4-4 3 3 5-6" },
+    "La reforma de los décimos":          { c: "#0b6fbf", i: "M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" },
+    "Impacto en trabajadores":            { c: "#7a4fc9", i: "M16 21v-2a4 4 0 0 0-8 0v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8" },
+    "Impacto en empleadores y Estado":    { c: "#0f8a6a", i: "M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6" },
+    "Pensiones y metodología de cálculo": { c: "#c27a00", i: "M4 4h16v16H4zM8 8h8M8 12h8M8 16h5" },
+    "Base legal y contexto":              { c: "#4a5a70", i: "M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z" },
+    "Preguntas críticas":                 { c: "#c0392b", i: "M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0" },
+    "Alternativas y próximos pasos":      { c: "#2a7f9e", i: "M5 12h14M13 6l6 6-6 6" }
+  };
+  function estiloTema(t) { return ESTILO_TEMA[t] || { c: "#0b4f8a", i: "M12 12h.01" }; }
+  function icono(path, color, size) {
+    return "<svg width='" + (size || 18) + "' height='" + (size || 18) + "' viewBox='0 0 24 24' fill='none' stroke='" + color + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='" + path + "'/></svg>";
+  }
+  var NUM = {};
+  (function () {
+    var n = 0;
+    TEMAS.forEach(function (t) {
+      PREGUNTAS.forEach(function (p) { if (p.tema === t) NUM[p.id] = ("0" + (++n)).slice(-2); });
+    });
+  })();
+
   function tarjeta(p, terminos, abierta) {
-    var d = el("details", { class: "card qa", id: p.id });
+    var st = estiloTema(p.tema);
+    var d = el("details", { class: "qa" + (p.critica ? " es-critica" : ""), id: p.id, style: "--tc:" + st.c });
     if (abierta) d.open = true;
-    var tag = p.critica ? "<span class='tag crit'>Difícil</span>" : "";
-    d.appendChild(el("summary", null, "<span class='q'>" + resaltar(esc(p.pregunta), terminos) + "</span>" + tag));
+    var badges = "<span class='pill-tema'>" + icono(st.i, st.c, 13) + esc(p.tema) + "</span>" +
+      (p.critica ? "<span class='pill-crit'>" + icono("M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0", "currentColor", 12) + "Pregunta difícil</span>" : "") +
+      p.estudios.map(function (id) { var e = estudioPorId[id]; return e ? "<span class='pill-src'>" + esc(e.sigla) + "</span>" : ""; }).join("");
+    d.appendChild(el("summary", null,
+      "<span class='num'>" + NUM[p.id] + "</span>" +
+      "<span class='head'><span class='badges'>" + badges + "</span>" +
+      "<span class='q'>" + resaltar(esc(p.pregunta), terminos) + "</span>" +
+      "<span class='preview'>" + esc(p.corta) + "</span></span>" +
+      "<span class='chev' aria-hidden='true'>" + icono("M6 9l6 6 6-6", "currentColor", 20) + "</span>"));
+
     var body = el("div", { class: "body" });
-    body.appendChild(el("p", { class: "corta" }, "<b class='lbl'>Respuesta en 30 segundos</b>" + resaltar(esc(p.corta), terminos)));
-    if (p.detalle) body.appendChild(el("div", { class: "detalle" }, resaltar(p.detalle, terminos)));
+    body.appendChild(el("div", { class: "corta" },
+      "<div class='lbl'>" + icono("M12 8v4l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18", "currentColor", 14) + "Respuesta en 30 segundos</div>" +
+      "<p>" + resaltar(esc(p.corta), terminos) + "</p>"));
     if (p.cifras && p.cifras.length) {
       var c = el("div", { class: "cifras" });
-      p.cifras.forEach(function (x) { c.appendChild(el("span", { class: "cifra" }, resaltar(esc(x), terminos))); });
+      p.cifras.forEach(function (x) {
+        var i = x.indexOf(":");
+        var html = i > 0 && i < x.length - 1
+          ? "<span class='c-lbl'>" + resaltar(esc(x.slice(0, i)), terminos) + "</span><span class='c-val'>" + resaltar(esc(x.slice(i + 1).trim()), terminos) + "</span>"
+          : "<span class='c-val'>" + resaltar(esc(x), terminos) + "</span>";
+        c.appendChild(el("div", { class: "cifra" }, html));
+      });
+      body.appendChild(el("div", { class: "sec-lbl" }, "Datos clave"));
       body.appendChild(c);
     }
+    if (p.detalle) {
+      body.appendChild(el("div", { class: "sec-lbl" }, "Respuesta ampliada"));
+      body.appendChild(el("div", { class: "detalle" }, resaltar(p.detalle, terminos)));
+    }
     var meta = el("div", { class: "meta" });
-    meta.appendChild(el("span", { class: "fuente" }, esc(p.fuente)));
-    var acciones = el("span");
-    var bCopiar = el("button", { type: "button", class: "ghost" }, "Copiar respuesta");
-    bCopiar.onclick = function () {
-      var txt = p.pregunta + "\n\n" + p.corta + "\n\nFuente: " + p.fuente;
-      copiar(txt, bCopiar);
-    };
-    var bLink = el("button", { type: "button", class: "ghost" }, "Copiar enlace");
-    bLink.onclick = function () {
-      copiar(location.href.split("#")[0] + "#" + p.id, bLink);
-    };
+    meta.appendChild(el("div", { class: "fuente" },
+      icono("M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5", "currentColor", 16) +
+      "<span><b>Fuente</b>" + esc(p.fuente) + "</span>"));
+    var acciones = el("div", { class: "acciones" });
+    var bCopiar = el("button", { type: "button", class: "ghost" }, icono("M9 9h11v11H9zM5 15H4V4h11v1", "currentColor", 14) + "<span>Copiar respuesta</span>");
+    bCopiar.onclick = function () { copiar(p.pregunta + "\n\n" + p.corta + "\n\nFuente: " + p.fuente, bCopiar); };
+    var bLink = el("button", { type: "button", class: "ghost" }, icono("M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7", "currentColor", 14) + "<span>Copiar enlace</span>");
+    bLink.onclick = function () { copiar(location.href.split("#")[0] + "#" + p.id, bLink); };
     acciones.appendChild(bCopiar);
-    acciones.appendChild(document.createTextNode(" "));
     acciones.appendChild(bLink);
     meta.appendChild(acciones);
     body.appendChild(meta);
@@ -227,7 +267,9 @@
 
   function copiar(txt, btn) {
     var ok = function () {
-      var t = btn.textContent; btn.textContent = "Copiado"; setTimeout(function () { btn.textContent = t; }, 1400);
+      var sp = btn.querySelector("span") || btn;
+      var t = sp.textContent; sp.textContent = "¡Copiado!"; btn.classList.add("ok");
+      setTimeout(function () { sp.textContent = t; btn.classList.remove("ok"); }, 1400);
     };
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(txt).then(ok);
@@ -250,6 +292,7 @@
       cont.appendChild(el("p", { class: "empty" }, "No hay preguntas sobre ese tema. Pruebe con otras palabras o con uno de los temas sugeridos."));
       return;
     }
+    cont.classList.toggle("agrupado", !terminos.length);
     if (terminos.length) {
       // Al buscar: lista ordenada por relevancia; las 3 primeras abiertas.
       lista.forEach(function (p, i) { cont.appendChild(tarjeta(p, terminos, i < 3)); });
@@ -259,7 +302,9 @@
     TEMAS.forEach(function (t) {
       var grupo = lista.filter(function (p) { return p.tema === t; });
       if (!grupo.length) return;
-      cont.appendChild(el("h2", { class: "group-title" }, esc(t)));
+      var st = estiloTema(t);
+      cont.appendChild(el("h2", { class: "group-title", style: "--tc:" + st.c },
+        "<span class='gi'>" + icono(st.i, "#fff", 16) + "</span>" + esc(t) + "<span class='gn'>" + grupo.length + "</span>"));
       grupo.forEach(function (p) { cont.appendChild(tarjeta(p, terminos, abrir)); });
     });
   }
@@ -388,10 +433,10 @@
     f.appendChild(el("p", { class: "muted small" }, esc(p.tema)));
     f.appendChild(el("p", { class: "q" }, esc(p.pregunta)));
     var resp = el("div", { class: "hidden" });
-    resp.appendChild(el("p", { class: "corta" }, "<b class='lbl'>Respuesta en 30 segundos</b>" + esc(p.corta)));
+    resp.appendChild(el("div", { class: "corta" }, "<div class='lbl'>Respuesta en 30 segundos</div><p>" + esc(p.corta) + "</p>"));
     if (p.cifras && p.cifras.length) {
       var c = el("div", { class: "cifras" });
-      p.cifras.forEach(function (x) { c.appendChild(el("span", { class: "cifra" }, esc(x))); });
+      p.cifras.forEach(function (x) { c.appendChild(el("div", { class: "cifra" }, "<span class='c-val'>" + esc(x) + "</span>")); });
       resp.appendChild(c);
     }
     resp.appendChild(el("p", { class: "muted small" }, "Fuente: " + esc(p.fuente) + " · <a href='#" + p.id + "'>ver respuesta completa</a>"));
